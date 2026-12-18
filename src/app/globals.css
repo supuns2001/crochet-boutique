@@ -1,0 +1,349 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  /* Approved Design B palette */
+  --ivory: #F8F4ED;
+  --cream: #EFE6D9;
+  --terracotta: #A95740;
+  --terracotta-hover: #8F4733;
+  --cocoa: #392820;
+  --beige: #D7C2AA;
+
+  /* Supporting tones from Home.dc.html */
+  --blush: #E7B9A6;
+  --cocoa-soft: #5B463B;
+  --cocoa-muted: #7A6355;
+  --cocoa-border: #5A3F33;
+  --sand: #C9AE92;
+  --sand-light: #E5D8C6;
+  --sand-placeholder: #A8927F;
+  --clay: #C27A5E;
+  --olive: #4F5F2F;
+  --olive-dot: #6F7F3F;
+  --rust: #7A4B3A;
+  --terracotta-dot: #C26A50;
+  --stone: #8A7467;
+  --rose-tint: #F2D3C5;
+
+  /* Semantic defaults */
+  --background: var(--ivory);
+  --foreground: var(--cocoa);
+
+  /* Motion */
+  --ease-boutique: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-hover: var(--terracotta-hover);
+  --color-cocoa: var(--cocoa);
+  --color-cocoa-soft: var(--cocoa-soft);
+  --color-cocoa-muted: var(--cocoa-muted);
+  --color-cocoa-border: var(--cocoa-border);
+  --color-beige: var(--beige);
+  --color-blush: var(--blush);
+  --color-sand: var(--sand);
+  --color-sand-light: var(--sand-light);
+  --color-sand-placeholder: var(--sand-placeholder);
+  --color-clay: var(--clay);
+  --color-olive: var(--olive);
+  --color-rust: var(--rust);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-heading: var(--font-cormorant-garamond), Georgia, serif;
+  --font-serif: var(--font-cormorant-garamond), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --ease-boutique: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Design B keyframes */
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sfade {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pgin {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lw {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes tk {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pmin {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .rv {
+    animation: up both linear;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    animation: none;
+  }
+}
+
+/* Home hero entrance & scroll cue */
+.hero-r1 {
+  animation: up 0.9s 0.1s both;
+}
+
+.hero-r2 {
+  animation: up 0.9s 0.3s both;
+}
+
+.hero-r3 {
+  animation: up 0.9s 0.5s both;
+}
+
+.hero-cue {
+  animation: cue 2.2s ease-in-out infinite;
+  transform-origin: top;
+}
+
+/* Story pure-CSS 4-image 20s crossfade */
+.story-fade {
+  opacity: 0;
+  animation: sfade 20s linear infinite;
+}
+
+/* Subtle stitch-dot pattern for tonal swatch tiles */
+.pattern-dots {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.14) 0 2px,
+    transparent 3px
+  );
+  background-size: 22px 22px;
+}
+
+/* Inner-page line-wipe heading reveal & marquee ticker */
+.line-wipe {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0 0.14em;
+}
+
+.line-wipe > span {
+  display: block;
+  animation: lw 1.15s var(--ease-boutique) both;
+}
+
+.ticker-track {
+  display: inline-flex;
+  animation: tk 46s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-r1,
+  .hero-r2,
+  .hero-r3,
+  .hero-cue,
+  .line-wipe > span,
+  .ticker-track {
+    animation: none;
+  }
+
+  .story-fade {
+    animation: none;
+    opacity: 0;
+  }
+
+  .story-fade-first {
+    opacity: 1;
+  }
+}
+
+/* Scoped product grid interactions (widen effect ONLY inside shop/home grids) */
+.product-grid-home {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.product-grid-shop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 32px;
+}
+
+@media (max-width: 1100px) {
+  .product-grid-shop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .product-grid-shop {
+    gap: 40px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .product-grid-shop {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 861px) {
+  .product-grid-home {
+    display: flex;
+    gap: 20px;
+  }
+
+  .product-grid-home .product-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+@media (hover: hover) {
+  .product-grid-home .product-card,
+  .product-grid-shop .product-card {
+    transition:
+      flex-grow 0.85s var(--ease-boutique),
+      translate 0.7s var(--ease-boutique);
+  }
+
+  .product-grid-home .product-card > *,
+  .product-grid-shop .product-card > * {
+    transition: opacity 0.5s ease;
+  }
+
+  .product-grid-home .product-card:hover {
+    z-index: 5;
+    translate: 0 -10px;
+  }
+
+  .product-grid-shop .product-card:hover {
+    z-index: 5;
+    translate: 0 -8px;
+  }
+
+  .product-grid-home:hover .product-card:not(:hover) > * {
+    opacity: 0.5;
+  }
+
+  .product-grid-shop:hover .product-card:not(:hover) > * {
+    opacity: 0.55;
+  }
+}
+
+@media (min-width: 861px) and (hover: hover) {
+  .product-grid-home .product-card:hover,
+  .product-grid-shop.product-grid-widen .product-card:hover {
+    flex-grow: 2.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-grid-home .product-card,
+  .product-grid-shop .product-card {
+    transition: none !important;
+  }
+
+  .product-grid-home .product-card:hover,
+  .product-grid-shop .product-card:hover {
+    translate: none;
+    flex-grow: 1;
+  }
+}

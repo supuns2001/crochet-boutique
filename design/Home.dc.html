@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your design: Home</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="266fd784-6802-4ec9-ae88-5c281ace5bb6" data-page="Home.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#392820}
+a{text-decoration:none}
+.nl{color:#F8F4ED;font:500 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:14px 4px;opacity:.9}
+.nl:hover{opacity:1;color:#D7C2AA}
+.b1:hover{background:#8F4733}
+.b2:hover{background:#F8F4ED;color:#392820}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.r1{animation:up .9s .1s both}.r2{animation:up .9s .3s both}.r3{animation:up .9s .5s both}
+@keyframes cue{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.cue{animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@media (prefers-reduced-motion:reduce){.r1,.r2,.r3,.cue{animation:none}}
+@media (max-width:760px){.links{display:none!important}.hp{padding-left:24px!important;padding-right:24px!important}}
+.sp{padding:120px 64px;box-sizing:border-box}
+.ey{margin:0 0 20px;font:500 12px/1.2 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8F4733}
+.h2{margin:0;font:400 clamp(40px,5vw,72px)/1.02 'Cormorant Garamond',serif;color:#392820;letter-spacing:-.01em}
+.ph{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:500 11px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;background-image:radial-gradient(circle,rgba(255,255,255,.14) 0 2px,transparent 3px);background-size:22px 22px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.t1{background-color:#A95740;color:#fff}.t2{background-color:#D7C2AA;color:#392820}.t3{background-color:#5A3F33;color:#F8F4ED}.t4{background-color:#C27A5E;color:#2A1D17}.t5{background-color:#EFE6D9;color:#392820}
+.card{position:relative;overflow:hidden;display:block;color:#fff;min-height:300px}
+.card:hover .ph,.prod:hover .ph{transform:scale(1.05)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:48px 28px 28px;background:linear-gradient(0deg,rgba(57,40,32,.8),rgba(57,40,32,0))}
+.cap b{display:block;font:400 36px/1.05 'Cormorant Garamond',serif;margin-bottom:8px}
+.cap span{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.sf{opacity:0;animation:sfade 20s linear infinite}
+@keyframes sfade{0%{opacity:0}5%{opacity:1}25%{opacity:1}30%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sf{animation:none}.sf.s0{opacity:1}}
+.cg{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:360px 360px;gap:20px;margin-top:56px}
+.c1{grid-row:span 2}.c4{grid-column:span 2}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:56px}
+.pi{position:relative;padding-top:125%;overflow:hidden;display:block;background:radial-gradient(circle at 50% 38%,#F7F1E8 0,#EADFCF 100%)}
+.qv{position:absolute;left:16px;right:16px;bottom:16px;min-height:44px;display:flex;align-items:center;justify-content:center;background:#F8F4ED;color:#392820;font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
+.prod:hover .qv,.qv:focus{opacity:1;transform:none}
+@media (hover:none){.qv{opacity:1;transform:none}}
+.pn{margin:18px 0 6px;font:400 24px/1.1 'Cormorant Garamond',serif;color:#392820}
+.pp{font:500 15px/1.4 Inter,sans-serif;color:#392820}
+.ps{font:500 13px/1.4 Inter,sans-serif;color:#4F5F2F}.ps.o{color:#7A4B3A}
+.prod{position:relative;z-index:1;transition:scale .7s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1)}
+.prod .pi{transition:box-shadow .7s cubic-bezier(.2,.8,.2,1)}
+.prod>*:not(.pi){transition:opacity .5s}
+.pi .ph{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.mdl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transition:opacity .7s ease}
+.tag{position:absolute;z-index:3;left:14px;top:14px;padding:8px 12px;background:rgba(248,244,237,.92);color:#392820;font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.qv{z-index:3}
+@media (hover:hover){
+.prod:hover{z-index:5;translate:0 -10px}
+.prod:hover .pi{box-shadow:0 36px 60px -24px rgba(57,40,32,.55)}
+.prod:hover .mdl{opacity:1}
+.prod:hover .tag{opacity:1;transform:none;transition-delay:.35s}
+.prod:hover .pi .ph{opacity:0}
+.prod.nm:hover .pi .ph{transform:scale(1.1) rotate(-2deg);opacity:1}
+.pg:hover .prod:not(:hover)>*{opacity:.5}
+}
+@media (prefers-reduced-motion:reduce){.prod,.mdl,.tag,.pi .ph{transition:opacity .3s!important}.prod:hover{scale:1;translate:none}.mdl{transform:none}}
+@media (min-width:861px){.pg{display:flex;gap:20px}.prod{flex:1 1 0;min-width:0}.pi{padding-top:0;height:430px}}
+@media (min-width:861px) and (hover:hover){.prod{transition:flex-grow .85s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1)}.prod:hover{flex-grow:2.3}}
+@media (prefers-reduced-motion:reduce){.prod{transition:none!important}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.row{display:flex;gap:32px;align-items:center;padding:32px 0;border-top:1px solid #D7C2AA}
+.row i{font:italic 400 64px/1 'Cormorant Garamond',serif;color:#8F4733;min-width:84px}
+.row h3{margin:0 0 8px;font:400 30px/1.1 'Cormorant Garamond',serif;color:#392820}
+.row p{margin:0;font:400 16px/1.6 Inter,sans-serif;color:#5B463B}
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:56px 0 48px}
+.ig a{position:relative;display:block;padding-top:100%;overflow:hidden}
+.ig a:hover .ph{transform:scale(1.08)}
+.fl{display:block;color:#EFE6D9;font:400 15px/1 Inter,sans-serif;padding:12px 0}
+.fl:hover{color:#fff}
+.fh{margin:0 0 12px;font:500 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#D7C2AA}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px}
+@supports (animation-timeline:view()){.rv{animation:up both linear;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@media (prefers-reduced-motion:reduce){.rv{animation:none}.ph,.qv{transition:none}}
+@media (max-width:860px){.sp{padding:72px 24px}.cg{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:300px}.c1,.c4{grid-row:auto;grid-column:auto}.pg{grid-template-columns:1fr 1fr;gap:16px}.two{grid-template-columns:1fr;gap:56px}.ig{grid-template-columns:repeat(3,1fr)}.fg{grid-template-columns:1fr 1fr}.row i{font-size:44px;min-width:56px}}
+
+/* ---------- multi-page additions ---------- */
+.app{position:relative;background:#F8F4ED;min-height:100vh}
+button{font:inherit}
+.nl{background:none;border:0;cursor:pointer;position:relative}
+.nl[aria-current="page"]{color:#D7C2AA}
+.nl[aria-current="page"]::after{content:"";position:absolute;left:4px;right:4px;bottom:6px;height:1px;background:#D7C2AA}
+.bdg{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#A95740;color:#fff;font:600 11px/1 Inter,sans-serif;letter-spacing:0;box-sizing:border-box}
+.bdg.z{display:none}
+.logo{background:none;border:0;cursor:pointer;font:500 28px/1 'Cormorant Garamond',serif;letter-spacing:.22em;color:#F8F4ED;padding:8px 0}
+.ih{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px 64px;background:rgba(57,40,32,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-sizing:border-box;border-bottom:1px solid rgba(215,194,170,.16)}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:#F8F4ED;cursor:pointer;align-items:center;justify-content:center}
+.mnu{position:fixed;inset:0;z-index:80;background:#392820;display:flex;flex-direction:column;justify-content:center;padding:32px 36px;gap:6px;animation:fadein .4s both}
+.mnu button.ml{background:none;border:0;text-align:left;cursor:pointer;color:#F8F4ED;font:400 clamp(40px,11vw,60px)/1.15 'Cormorant Garamond',serif;padding:4px 0}
+.mnu .mx{position:absolute;top:20px;right:20px;width:44px;height:44px;border:0;background:none;color:#F8F4ED;cursor:pointer}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.pgin{animation:pgin .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pgin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.lw{display:block;overflow:hidden;padding:.04em 0 .14em}
+.lw>span{display:block;animation:lw 1.15s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,.1s)}
+@keyframes lw{from{transform:translateY(112%)}to{transform:none}}
+.fi{animation:pgin 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,.5s)}
+.phd{padding:88px 64px 56px;box-sizing:border-box;position:relative;overflow:hidden}
+.h1{margin:0;font:400 clamp(46px,6.2vw,92px)/1 'Cormorant Garamond',serif;color:#392820;letter-spacing:-.01em}
+.h1 em{font-style:italic;color:#A95740}
+.lede{max-width:520px;margin:28px 0 0;font:400 17px/1.7 Inter,sans-serif;color:#5B463B}
+.crumb{display:flex;gap:10px;align-items:center;margin:0 0 28px;font:500 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8F4733}
+.crumb button{background:none;border:0;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#8F4733;opacity:.7}
+.crumb button:hover{opacity:1}
+.crumb i{display:block;width:28px;height:1px;background:#C9AE92}
+.bigno{position:absolute;right:56px;top:36px;font:italic 400 clamp(120px,18vw,260px)/1 'Cormorant Garamond',serif;color:rgba(169,87,64,.09);pointer-events:none}
+.tk{overflow:hidden;background:#392820;color:#EFE6D9;padding:24px 0;white-space:nowrap}
+.tkw{display:inline-flex;animation:tk 46s linear infinite}
+.tkw span{display:inline-flex;align-items:center;font:italic 400 36px/1 'Cormorant Garamond',serif;padding-right:56px}
+.tkw span::after{content:"";width:10px;height:10px;margin-left:56px;background:#A95740;transform:rotate(45deg)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 34px;background:#A95740;color:#fff;border:1px solid #A95740;cursor:pointer;font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s,translate .3s;text-decoration:none}
+.btn:hover{background:#8F4733;border-color:#8F4733}
+.btn.ghost{background:transparent;color:#392820;border-color:#392820}
+.btn.ghost:hover{background:#392820;color:#F8F4ED}
+.btn.lt{background:transparent;color:#F8F4ED;border-color:#F8F4ED}
+.btn.lt:hover{background:#F8F4ED;color:#392820}
+.btn i{font-style:normal;display:inline-block;transition:transform .3s}
+.btn:hover i{transform:translateX(5px)}
+.lnk{background:none;border:0;padding:12px 0;cursor:pointer;color:#392820;border-bottom:1px solid #392820;font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;display:inline-block}
+.lnk:hover{color:#A95740;border-color:#A95740}
+.lnk.lt{color:#F8F4ED;border-color:#E7B9A6}
+/* shop */
+.fb{position:sticky;top:73px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 64px;background:rgba(248,244,237,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #E5D8C6;border-bottom:1px solid #E5D8C6;box-sizing:border-box}
+.fb .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fb small{font:500 12px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8F4733;margin-right:6px}
+.chip{min-height:40px;padding:0 20px;border:1px solid #D7C2AA;border-radius:999px;background:transparent;font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#392820;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chip:hover{border-color:#392820}
+.chip[aria-pressed="true"]{background:#392820;color:#F8F4ED;border-color:#392820}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 32px}
+.sc{position:relative}
+.stile{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;cursor:pointer;overflow:hidden;background:radial-gradient(circle at 50% 38%,#F7F1E8 0,#EADFCF 100%);transition:box-shadow .7s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.stile img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.stile .s1{object-fit:contain}
+.stile .s2{object-fit:cover;object-position:50% 22%;opacity:0}
+.stat{position:absolute;z-index:3;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(248,244,237,.94);color:#392820;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.stat i{width:7px;height:7px;border-radius:50%;background:#6F7F3F}
+.stat.mo i{background:#C26A50}.stat.so i{background:#8A7467}
+.sqv{position:absolute;z-index:3;left:16px;right:16px;bottom:16px;min-height:46px;display:flex;align-items:center;justify-content:center;background:#F8F4ED;color:#392820;font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sinfo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:20px}
+.sinfo h3{margin:0 0 6px;font:400 28px/1.1 'Cormorant Garamond',serif;color:#392820}
+.sinfo .pp{font:500 15px/1.4 Inter,sans-serif;color:#392820}
+.sinfo .cl2{display:block;margin-top:4px;font:400 13px/1.4 Inter,sans-serif;color:#7A6355}
+.add{flex:none;min-height:44px;padding:0 18px;border:1px solid #392820;background:transparent;color:#392820;cursor:pointer;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s}
+.add:hover{background:#392820;color:#F8F4ED}
+@media (hover:hover){
+.sc:hover .stile{box-shadow:0 44px 64px -30px rgba(57,40,32,.55);translate:0 -8px}
+.sc:hover .s2{opacity:1}.sc:hover .s1{opacity:0}
+.sc.nm:hover .s1{opacity:1;transform:scale(1.08) rotate(-2deg)}
+.sc:hover .sqv{opacity:1;transform:none}
+.sg:hover .sc:not(:hover)>*{opacity:.55}
+.sc>*{transition:opacity .5s}
+}
+@media (hover:none){.sqv{opacity:1;transform:none}}
+.empty{grid-column:1/-1;text-align:center;padding:80px 0;font:italic 400 34px/1.2 'Cormorant Garamond',serif;color:#5B463B}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:72px;border-top:1px solid #D7C2AA}
+.steps div{padding:36px 36px 0 0}
+.steps i{display:block;font:italic 400 56px/1 'Cormorant Garamond',serif;color:#A95740;margin-bottom:12px}
+.steps h4{margin:0 0 8px;font:400 28px/1.1 'Cormorant Garamond',serif;color:#392820}
+.steps p{margin:0;font:400 15px/1.7 Inter,sans-serif;color:#5B463B}
+.band{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:56px 64px;background:#EFE6D9;margin-top:88px;box-sizing:border-box}
+.band h3{margin:0;font:400 clamp(30px,3.4vw,48px)/1.1 'Cormorant Garamond',serif;color:#392820}
+.band h3 em{color:#A95740}
+/* product modal */
+.pm{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(57,40,32,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadein .35s both}
+.pmx{position:absolute;inset:0;border:0;background:none;cursor:default}
+.pmb{position:relative;width:min(1040px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1.05fr 1fr;background:#F8F4ED;animation:pmin .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pmin{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+.pmm{position:relative;min-height:560px;background:radial-gradient(circle at 50% 38%,#F7F1E8 0,#EADFCF 100%);overflow:hidden}
+.pmm img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease}
+.pmm .a1{object-fit:contain;padding:28px}
+.pmm .a2{object-fit:cover;object-position:50% 22%}
+.pmt{position:absolute;z-index:3;left:16px;bottom:16px;display:flex;gap:8px}
+.pmt button{min-height:38px;padding:0 16px;border:1px solid rgba(57,40,32,.4);background:rgba(248,244,237,.92);color:#392820;cursor:pointer;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.pmt button[aria-pressed="true"]{background:#392820;color:#F8F4ED;border-color:#392820}
+.pmi{padding:48px 44px 40px;display:flex;flex-direction:column}
+.pmi h3{margin:0 0 10px;font:400 clamp(34px,3.4vw,48px)/1.04 'Cormorant Garamond',serif;color:#392820}
+.pmi .pr{font:500 20px/1.2 Inter,sans-serif;color:#392820;margin-bottom:20px}
+.pmi p{margin:0 0 24px;font:400 16px/1.7 Inter,sans-serif;color:#5B463B}
+.pmi .lab{display:block;margin:0 0 10px;font:600 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8F4733}
+.szs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.sz{min-width:52px;min-height:46px;padding:0 14px;border:1px solid #D7C2AA;background:transparent;color:#392820;cursor:pointer;font:600 13px/1 Inter,sans-serif;transition:background .25s,color .25s,border-color .25s}
+.sz:hover{border-color:#392820}
+.sz[aria-pressed="true"]{background:#392820;color:#F8F4ED;border-color:#392820}
+.pmr{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.qt{display:inline-flex;align-items:center;border:1px solid #D7C2AA}
+.qt button{width:42px;height:46px;border:0;background:none;cursor:pointer;font:400 20px/1 Inter,sans-serif;color:#392820}
+.qt button:hover{background:#EFE6D9}
+.qt span{min-width:30px;text-align:center;font:600 14px/1 Inter,sans-serif;color:#392820}
+.pmc{position:absolute;z-index:5;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(248,244,237,.94);cursor:pointer;color:#392820;display:flex;align-items:center;justify-content:center}
+.dl{margin:20px 0 0;padding:20px 0 0;border-top:1px solid #E5D8C6;list-style:none;font:400 14px/1.9 Inter,sans-serif;color:#5B463B}
+.dl li::before{content:"";display:inline-block;width:5px;height:5px;margin:0 12px 2px 0;background:#A95740;transform:rotate(45deg)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:100;display:flex;align-items:center;gap:18px;padding:14px 22px;background:#392820;color:#F8F4ED;font:500 14px/1.3 Inter,sans-serif;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);animation:toast .5s cubic-bezier(.2,.8,.2,1) both;translate:-50% 0}
+.toast button{background:none;border:0;border-bottom:1px solid #E7B9A6;color:#E7B9A6;cursor:pointer;padding:4px 0;font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@keyframes toast{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* collections */
+.cl{display:grid;grid-template-columns:7fr 5fr;gap:80px;align-items:center;padding:56px 64px;box-sizing:border-box}
+.cl.rev{grid-template-columns:5fr 7fr}.cl.rev .clm{order:2}
+.clm{position:relative;aspect-ratio:5/6;overflow:hidden;background:#EFE6D9;border:0;padding:0;display:block;width:100%;cursor:pointer}
+.clm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.clm:hover img{transform:scale(1.06)}
+.clm::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(57,40,32,.35),rgba(57,40,32,0) 45%);pointer-events:none}
+.cln{font:italic 400 88px/1 'Cormorant Garamond',serif;color:#C9AE92;margin:0 0 4px}
+.clt{margin:0 0 20px;font:400 clamp(40px,4.6vw,68px)/1 'Cormorant Garamond',serif;color:#392820;letter-spacing:-.01em}
+.clt em{color:#A95740}
+.cld{margin:0 0 28px;max-width:440px;font:400 17px/1.7 Inter,sans-serif;color:#5B463B}
+.cth{display:flex;gap:12px;margin:0 0 36px}
+.cth button{position:relative;width:96px;height:120px;border:0;padding:0;cursor:pointer;overflow:hidden;background:radial-gradient(circle at 50% 38%,#F7F1E8 0,#EADFCF 100%);transition:translate .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.cth button:hover{translate:0 -6px;box-shadow:0 20px 30px -16px rgba(57,40,32,.5)}
+.cth img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.soon{background:#392820;color:#F8F4ED;padding:104px 64px;box-sizing:border-box;position:relative;overflow:hidden}
+.soon .ghost{position:absolute;right:-20px;bottom:-60px;font:italic 400 clamp(160px,24vw,340px)/1 'Cormorant Garamond',serif;color:rgba(248,244,237,.05);pointer-events:none}
+/* story */
+.big{margin:0;font:400 clamp(52px,8vw,128px)/.96 'Cormorant Garamond',serif;color:#392820;letter-spacing:-.015em}
+.big em{color:#A95740}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);background:#392820;color:#F8F4ED}
+.nums div{padding:64px;border-right:1px solid rgba(215,194,170,.2);box-sizing:border-box}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:400 clamp(56px,6vw,92px)/1 'Cormorant Garamond',serif;color:#E7B9A6}
+.nums span{display:block;margin-top:10px;font:500 12px/1.6 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#D7C2AA}
+.quote{background:#A95740;color:#F8F4ED;padding:120px 64px;text-align:center;position:relative;overflow:hidden}
+.quote p{margin:0 auto;max-width:980px;font:italic 400 clamp(38px,5.2vw,78px)/1.08 'Cormorant Garamond',serif;letter-spacing:-.01em}
+.quote small{display:block;margin-top:32px;font:500 12px/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#F2D3C5}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.vals div{padding:36px 32px 40px;background:#F8F4ED;border-top:2px solid #A95740;transition:translate .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.vals div:hover{translate:0 -8px;box-shadow:0 30px 40px -28px rgba(57,40,32,.45)}
+.vals h4{margin:0 0 10px;font:400 30px/1.1 'Cormorant Garamond',serif;color:#392820}
+.vals p{margin:0;font:400 15px/1.7 Inter,sans-serif;color:#5B463B}
+.mk{position:relative;aspect-ratio:4/5;background:#D7C2AA;display:flex;align-items:center;justify-content:center;text-align:center;color:#5B463B;font:500 11px/1.8 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;background-image:radial-gradient(circle,rgba(255,255,255,.22) 0 2px,transparent 3px);background-size:22px 22px}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:96px;align-items:start}
+.cc{padding:28px 0;border-top:1px solid #D7C2AA;display:flex;gap:24px;align-items:flex-start}
+.cc:last-child{border-bottom:1px solid #D7C2AA}
+.cc small{display:block;min-width:104px;font:600 11px/1.6 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8F4733;padding-top:6px}
+.cc b{display:block;font:400 28px/1.15 'Cormorant Garamond',serif;color:#392820}
+.cc span{display:block;margin-top:4px;font:400 14px/1.6 Inter,sans-serif;color:#7A6355}
+.form{background:#fff;padding:48px;box-shadow:0 50px 70px -50px rgba(57,40,32,.45)}
+.form h3{margin:0 0 8px;font:400 40px/1.05 'Cormorant Garamond',serif;color:#392820}
+.fld{display:block;width:100%;box-sizing:border-box;margin:0 0 28px;padding:12px 0 14px;border:0;border-bottom:1px solid #C9AE92;background:transparent;font:400 17px/1.4 Inter,sans-serif;color:#392820;outline:none;transition:border-color .3s,box-shadow .3s;border-radius:0}
+.fld:focus{border-bottom-color:#A95740;box-shadow:0 1px 0 #A95740}
+.fld::placeholder{color:#A8927F}
+.flab{display:block;margin:0 0 4px;font:600 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8F4733}
+.faq{border-top:1px solid #D7C2AA}
+.faq:last-child{border-bottom:1px solid #D7C2AA}
+.fq{display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;padding:28px 0;border:0;background:none;cursor:pointer;text-align:left;font:400 clamp(24px,2.4vw,32px)/1.15 'Cormorant Garamond',serif;color:#392820}
+.fq i{flex:none;position:relative;width:20px;height:20px}
+.fq i::before,.fq i::after{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:#392820;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fq i::after{transform:rotate(90deg)}
+.fq[aria-expanded="true"] i::after{transform:rotate(0)}
+.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
+.fa>div{overflow:hidden}
+.fa p{margin:0;padding:0 0 28px;max-width:640px;font:400 16px/1.75 Inter,sans-serif;color:#5B463B}
+.fa.o{grid-template-rows:1fr}
+/* bag */
+.bgl{display:grid;grid-template-columns:1.5fr 1fr;gap:72px;align-items:start}
+.bl{display:grid;grid-template-columns:132px 1fr auto;gap:28px;padding:28px 0;border-top:1px solid #D7C2AA;align-items:center;animation:pgin .7s cubic-bezier(.2,.8,.2,1) both}
+.bl:last-child{border-bottom:1px solid #D7C2AA}
+.blt{position:relative;width:132px;height:165px;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 50% 38%,#F7F1E8 0,#EADFCF 100%)}
+.blt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bl h3{margin:0 0 6px;font:400 28px/1.1 'Cormorant Garamond',serif;color:#392820}
+.bl .mt{font:400 14px/1.6 Inter,sans-serif;color:#7A6355;margin-bottom:16px}
+.bl .lp{font:500 16px/1.2 Inter,sans-serif;color:#392820;text-align:right}
+.rm{display:block;margin:14px 0 0 auto;background:none;border:0;border-bottom:1px solid #A8927F;padding:2px 0;cursor:pointer;font:500 12px/1.4 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7A6355}
+.rm:hover{color:#A95740;border-color:#A95740}
+.sum{position:sticky;top:100px;background:#EFE6D9;padding:40px 36px}
+.sum h3{margin:0 0 24px;font:400 36px/1 'Cormorant Garamond',serif;color:#392820}
+.sr{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font:400 15px/1.4 Inter,sans-serif;color:#5B463B}
+.sr.t{margin-top:8px;padding-top:20px;border-top:1px solid #C9AE92;font:500 18px/1.3 Inter,sans-serif;color:#392820}
+.sr.t b{font:400 34px/1 'Cormorant Garamond',serif}
+.sum textarea{width:100%;box-sizing:border-box;min-height:88px;margin:16px 0 22px;padding:14px;border:1px solid #D7C2AA;background:#F8F4ED;font:400 15px/1.5 Inter,sans-serif;color:#392820;resize:vertical;outline:none}
+.sum textarea:focus{border-color:#A95740}
+.pst{display:flex;gap:0;margin:0 0 56px;font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.pst span{flex:1;padding:16px 0 0;border-top:2px solid #D7C2AA;color:#A8927F}
+.pst span.on{border-color:#A95740;color:#392820}
+.mt0{margin:0}
+.empt{text-align:center;padding:72px 0 40px}
+.empt svg{margin-bottom:24px}
+.empt h3{margin:0 0 12px;font:400 clamp(36px,4vw,56px)/1.05 'Cormorant Garamond',serif;color:#392820}
+.empt p{margin:0 auto 32px;max-width:420px;font:400 16px/1.7 Inter,sans-serif;color:#5B463B}
+.rc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.fl{background:none;border:0;padding:12px 0;cursor:pointer;text-align:left}
+@media (max-width:1100px){.sg{grid-template-columns:1fr 1fr}.cl,.cl.rev{grid-template-columns:1fr;gap:40px}.cl.rev .clm{order:0}.bgl{grid-template-columns:1fr;gap:48px}.sum{position:static}.ct{grid-template-columns:1fr;gap:64px}}
+@media (max-width:860px){.ih{padding:12px 20px}.phd{padding:56px 24px 40px}.fb{padding:12px 20px;top:65px}.sg{gap:40px 16px}.steps{grid-template-columns:1fr}.band{grid-template-columns:1fr;padding:40px 24px}.pmb{grid-template-columns:1fr}.pmm{min-height:380px}.pmi{padding:32px 24px}.cl{padding:40px 24px}.soon{padding:72px 24px}.nums{grid-template-columns:1fr}.nums div{padding:40px 24px;border-right:0;border-bottom:1px solid rgba(215,194,170,.2)}.quote{padding:80px 24px}.vals{grid-template-columns:1fr}.form{padding:32px 24px}.bl{grid-template-columns:96px 1fr;gap:16px}.blt{width:96px;height:120px}.bl .lp{grid-column:2;text-align:left}.rm{margin:8px 0 0}.rc{grid-template-columns:1fr}.cc{flex-direction:column;gap:8px}.burger{display:flex}.ih .links{display:none!important}.bigno{display:none}.hnav .burger{display:flex}}
+@media (max-width:560px){.sg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pgin,.lw>span,.fi,.tkw,.mnu,.pm,.pmb,.toast,.bl{animation:none!important}.stile img,.clm img,.fa,.sc,.stile{transition:none!important}}
+</style>
+</helmet>
+<div class="app" ref="{{ root }}">
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div style="position:relative;width:100%;min-height:900px;overflow:hidden;background:#392820;display:flex;flex-direction:column;box-sizing:border-box">
+<video src="./assets/b38e88834dd6751986c847137dbb2946.mp4" poster="./assets/48f92b2d9d821503985aa83a49735b8c.jpg" ref="{{ v1 }}" onEnded="{{ end1 }}" autoPlay="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:{{ o1 }};transition:opacity .6s"></video>
+<video src="./assets/1aaa37f538c04a2006d92a705bb5daf3.mp4" ref="{{ v2 }}" onEnded="{{ end2 }}" muted="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:{{ o2 }};transition:opacity .6s"></video>
+<video src="./assets/4e50b778d995934bcd8361ad1a1503a5.mp4" ref="{{ v3 }}" onEnded="{{ end3 }}" muted="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:{{ o3 }};transition:opacity .6s"></video>
+<div style="position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(90deg,rgba(57,40,32,.82) 0%,rgba(57,40,32,.5) 45%,rgba(57,40,32,.08) 100%)"></div>
+<div style="position:absolute;bottom:0;left:0;width:100%;height:260px;background:linear-gradient(0deg,rgba(57,40,32,.7),rgba(57,40,32,0))"></div>
+
+<nav class="hp" style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:32px 64px;box-sizing:border-box"><button class="logo" onClick="{{ goHome }}">YOUR LABEL</button>
+<div class="links" style="display:flex;gap:36px;align-items:center"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button class="nl" aria-current="{{ n.cur }}" onClick="{{ n.go }}">{{ n.label }}</button></sc-for></div>
+<div style="display:flex;align-items:center;gap:4px"><button class="nl" onClick="{{ goBag }}" aria-label="Shopping bag" style="display:flex;align-items:center;gap:10px;min-height:44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8F4ED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>Bag</span><span class="{{ bagCls }}">{{ bagCount }}</span></button><button class="burger" onClick="{{ openMenu }}" aria-label="Open menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button></div></nav>
+
+<div class="hp" style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 64px 120px;box-sizing:border-box;max-width:820px">
+<p class="r1" style="margin:0 0 24px;font:500 13px/1.4 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#D7C2AA">Handmade crochet fashion · Sri Lanka</p>
+<h1 class="r2" style="margin:0 0 28px;font:400 clamp(52px,7.4vw,112px)/.98 'Cormorant Garamond',serif;color:#F8F4ED;letter-spacing:-.01em">Crocheted by hand.<br><em style="font-style:italic;color:#E7B9A6">Worn like a story.</em></h1>
+<p class="r3" style="margin:0 0 40px;max-width:460px;font:400 17px/1.65 Inter,sans-serif;color:#EFE6D9">One-of-one crochet tops, dresses and sets, stitched loop by loop in warm, earthy tones for the woman who likes her wardrobe a little more personal.</p>
+<div class="r3" style="display:flex;flex-wrap:wrap;gap:16px">
+<button class="b1" onClick="{{ goShop }}" style="border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 36px;background:#A95740;color:#FFFFFF;font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .25s">Shop Collection</button>
+<button class="b2" onClick="{{ goColl }}" style="background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 36px;border:1px solid #F8F4ED;color:#F8F4ED;font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s">Explore Collection</button>
+</div>
+</div>
+
+<div style="position:absolute;left:64px;bottom:36px;display:flex;align-items:center;gap:14px;color:#EFE6D9;font:500 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase">
+<span class="cue" style="display:block;width:1px;height:48px;background:#EFE6D9"></span>Scroll
+</div>
+</div>
+<section class="sp" style="background:#F8F4ED">
+<p class="ey rv">Collections</p>
+<h2 class="h2 rv" style="max-width:720px">Four ways to wear handmade.</h2>
+<div class="cg">
+<a class="card c1 rv" href="#" onClick="{{ goTops }}"><img class="ph" src="./assets/d3decdf70900a796b31ddb225f383df7.jpg" alt="Terracotta crochet top on the beach at sunset" style="object-fit:cover;object-position:50% 30%"><div class="cap"><b>Crochet Tops</b><span>Explore →</span></div></a>
+<a class="card rv" href="#" onClick="{{ goColl }}"><img class="ph" src="./assets/c059ea876b6f69af307302069f675f6d.jpg" alt="Turquoise crochet top in a sunlit garden" style="object-fit:cover;object-position:50% 25%"><div class="cap"><b>Crochet Dresses</b><span>Explore →</span></div></a>
+<a class="card rv" href="#" onClick="{{ goColl }}"><img class="ph" src="./assets/4a4e5e02aeeb4c9d8b12b16d5f07d650.jpg" alt="Yellow crochet top on a colonial veranda" style="object-fit:cover;object-position:50% 28%"><div class="cap"><b>Crochet Sets</b><span>Explore →</span></div></a>
+<a class="card c4 rv" href="#" onClick="{{ goShop }}"><img class="ph" src="./assets/b78afa66bf632d5c4b3f463ffe5aeff4.jpg" alt="Striped crochet sweater by a window" style="object-fit:cover;object-position:50% 35%"><div class="cap"><b>New Arrivals</b><span>Just stitched →</span></div></a>
+</div>
+</section>
+
+<section class="sp" style="background:#FFFFFF">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px">
+<div><p class="ey rv">New Arrivals</p><h2 class="h2 rv">Fresh off the hook.</h2></div>
+<a href="#" onClick="{{ goShop }}" style="font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#392820;border-bottom:1px solid #392820;padding:14px 0">Shop all</a>
+</div>
+<div class="pg"><sc-for list="{{ homeList }}" as="p" hint-placeholder-count="5"><div class="{{ p.cls }}"><button class="pi" onClick="{{ p.open }}" aria-label="{{ p.aria }}" style="display:block;width:100%;border:0;padding:0;cursor:pointer;font:inherit"><img class="ph" src="{{ p.img }}" alt="{{ p.name }}" style="object-fit:contain"><img class="mdl" src="{{ p.model }}" alt="" style="display:{{ p.mdlDisp }}"><span class="tag" style="display:{{ p.mdlDisp }}">On model</span><span class="qv">Quick View</span></button><p class="pn">{{ p.name }}</p><span class="pp">{{ p.priceTxt }}</span><br><span class="ps">● {{ p.status }}</span></div></sc-for></div>
+</section>
+
+<section class="sp" style="background:#392820">
+<div class="two">
+<div class="rv" style="position:relative;height:680px;margin-bottom:40px"><div style="position:absolute;top:0;left:0;right:80px;bottom:0;overflow:hidden"><img class="ph sf s0" src="./assets/d3decdf70900a796b31ddb225f383df7.jpg" alt="Woman wearing a handmade terracotta crochet top on the beach at sunset" style="object-fit:cover;object-position:50% 25%;animation-delay:-1s"><img class="ph sf" src="./assets/c059ea876b6f69af307302069f675f6d.jpg" alt="Woman in a handmade turquoise crochet top in a sunlit garden" style="object-fit:cover;object-position:50% 22%;animation-delay:4s"><img class="ph sf" src="./assets/4a4e5e02aeeb4c9d8b12b16d5f07d650.jpg" alt="Woman in a handmade yellow crochet top on a veranda" style="object-fit:cover;object-position:50% 20%;animation-delay:9s"><img class="ph sf" src="./assets/b78afa66bf632d5c4b3f463ffe5aeff4.jpg" alt="Woman in a handmade striped crochet sweater by a window" style="object-fit:cover;object-position:50% 25%;animation-delay:14s"></div><div style="position:absolute;right:0;bottom:-40px;width:42%;height:260px;border:8px solid #392820;box-sizing:border-box;overflow:hidden"><img class="ph sf s0" src="./assets/aec6d282100cb7abe153953d9552f8f3.jpg" alt="Close-up of the terracotta crochet stitching" style="object-fit:cover;object-position:50% 50%;animation-delay:-1s"><img class="ph sf" src="./assets/474ddf633b546d49b3944186a4947602.jpg" alt="Close-up of the turquoise wave-stitch crochet" style="object-fit:cover;object-position:50% 50%;animation-delay:4s"><img class="ph sf" src="./assets/dbc66d3dfadadbe7a3c97be38ca8735d.jpg" alt="Close-up of the yellow crochet stitching" style="object-fit:cover;object-position:50% 50%;animation-delay:9s"><img class="ph sf" src="./assets/d06f7117c85ed51321b5b471a158de84.jpg" alt="Close-up of the striped mesh crochet" style="object-fit:cover;object-position:50% 50%;animation-delay:14s"></div></div>
+<div class="rv">
+<p class="ey" style="color:#D7C2AA">Our Story</p>
+<h2 class="h2" style="color:#F8F4ED">Every loop is a decision.</h2>
+<p style="margin:32px 0 36px;max-width:480px;font:400 17px/1.7 Inter,sans-serif;color:#EFE6D9">Handmade crochet is slow on purpose. Each piece starts as a single thread and a sketch, and becomes something nobody else will be wearing. [YOUR STORY: a few honest lines about who you are and why you started.]</p>
+<a href="#" onClick="{{ goStory }}" style="display:inline-block;padding:14px 0;font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F8F4ED;border-bottom:1px solid #E7B9A6">Read our story →</a>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:#EFE6D9">
+<div class="two" style="align-items:start">
+<div class="rv"><p class="ey">Craftsmanship</p><h2 class="h2">The detail is the design.</h2><p style="margin:28px 0 0;max-width:420px;font:400 17px/1.7 Inter,sans-serif;color:#5B463B">From the first chain stitch to the last woven-in end, every garment passes through the same two hands.</p></div>
+<div>
+<div class="row rv"><i>01</i><div><h3>Chosen yarn</h3><p>Soft, breathable fibres in earthy tones that hold their shape and colour.</p></div></div>
+<div class="row rv"><i>02</i><div><h3>Stitched loop by loop</h3><p>No machines, no shortcuts. Tension and pattern are checked as each row grows.</p></div></div>
+<div class="row rv" style="border-bottom:1px solid #D7C2AA"><i>03</i><div><h3>Finished by hand</h3><p>Edges, ends and fit are refined one piece at a time before it is packed for you.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:#F8F4ED;text-align:center">
+<p class="ey rv">On Instagram</p>
+<h2 class="h2 rv">@yourhandle</h2>
+<div class="ig">
+<a href="#"><div class="ph t1">Post</div></a><a href="#"><div class="ph t5">Post</div></a><a href="#"><div class="ph t3">Post</div></a><a href="#"><div class="ph t2">Post</div></a><a href="#"><div class="ph t4">Post</div></a><a href="#"><div class="ph t1">Post</div></a>
+</div>
+<a class="b1" href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 40px;background:#A95740;color:#FFFFFF;font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .25s">Follow Us</a>
+</section>
+
+</sc-if>
+<sc-if value="{{ notHome }}"><header class="ih"><button class="logo" onClick="{{ goHome }}">YOUR LABEL</button>
+<nav class="links" style="display:flex;gap:30px;align-items:center" aria-label="Main"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button class="nl" aria-current="{{ n.cur }}" onClick="{{ n.go }}">{{ n.label }}</button></sc-for></nav>
+<div style="display:flex;align-items:center;gap:4px"><button class="nl" onClick="{{ goBag }}" aria-label="Shopping bag" style="display:flex;align-items:center;gap:10px;min-height:44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8F4ED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span>Bag</span><span class="{{ bagCls }}">{{ bagCount }}</span></button><button class="burger" onClick="{{ openMenu }}" aria-label="Open menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button></div>
+</header></sc-if>
+<sc-if value="{{ isShop }}"><div class="pgin">
+<section class="phd" style="background:#F8F4ED"><div class="crumb"><button onClick="{{ goHome }}">Home</button><i></i><span>Shop</span></div>
+<h1 class="h1"><span class="lw" style="--d:.05s"><span>Every piece,</span></span><span class="lw" style="--d:.18s"><span><em>stitched by hand.</em></span></span></h1>
+<p class="lede fi" style="--d:.5s">{{ shopLede }}</p><div class="bigno" aria-hidden="true">01</div></section>
+<div class="tk" aria-hidden="true"><div class="tkw"><span>Handmade crochet</span><span>Stitched loop by loop</span><span>Made in Sri Lanka</span><span>One of a kind</span><span>Worn like a story</span><span>Handmade crochet</span><span>Stitched loop by loop</span><span>Made in Sri Lanka</span><span>One of a kind</span><span>Worn like a story</span></div></div>
+<div class="fb"><div class="grp"><small>Filter</small><sc-for list="{{ cats }}" as="c" hint-placeholder-count="3"><button class="chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div><div class="grp"><small>Sort</small><sc-for list="{{ sorts }}" as="s" hint-placeholder-count="3"><button class="chip" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.label }}</button></sc-for></div></div>
+<section class="sp" style="background:#fff;padding-top:64px;padding-bottom:104px">
+<div class="sg"><sc-for list="{{ shopList }}" as="p" hint-placeholder-count="5"><article class="{{ p.scCls }}"><button class="stile" onClick="{{ p.open }}" aria-label="{{ p.aria }}"><span class="{{ p.statCls }}"><i></i>{{ p.status }}</span><img class="s1" src="{{ p.img }}" alt="{{ p.name }}" loading="lazy"><img class="s2" src="{{ p.model }}" alt="" style="display:{{ p.mdlDisp }}" loading="lazy"><span class="sqv">Quick view</span></button><div class="sinfo"><div><h3>{{ p.name }}</h3><span class="pp">{{ p.priceTxt }}</span><span class="cl2">{{ p.color }}</span></div><button class="add" onClick="{{ p.add }}">+ Add</button></div></article></sc-for></div>
+<div class="band rv"><h3>Not in your size? <em>We'll stitch it to measure.</em></h3><button class="btn" onClick="{{ goContact }}">Ask about a custom piece <i>→</i></button></div>
+<div class="steps rv"><div><i>01</i><h4>Choose your piece</h4><p>Pick a size and add it to your bag. No account, no card details.</p></div><div><i>02</i><h4>Confirm on WhatsApp</h4><p>Your order opens as a ready-written WhatsApp message. We confirm stock, delivery and payment with you directly.</p></div><div><i>03</i><h4>We stitch &amp; deliver</h4><p>Your piece is finished by hand, wrapped with care and sent to your door.</p></div></div>
+</section></div></sc-if>
+<sc-if value="{{ isColl }}"><div class="pgin">
+<section class="phd" style="background:#F8F4ED;padding-bottom:40px"><div class="crumb"><button onClick="{{ goHome }}">Home</button><i></i><span>Collections</span></div>
+<h1 class="h1"><span class="lw" style="--d:.05s"><span>Four ways</span></span><span class="lw" style="--d:.18s"><span>to wear <em>handmade.</em></span></span></h1>
+<p class="lede fi" style="--d:.5s">Each collection grows slowly, one piece at a time. Start with what is ready now, or tell us what you would like stitched next.</p><div class="bigno" aria-hidden="true">02</div></section>
+<div class="tk" aria-hidden="true"><div class="tkw"><span>Handmade crochet</span><span>Stitched loop by loop</span><span>Made in Sri Lanka</span><span>One of a kind</span><span>Worn like a story</span><span>Handmade crochet</span><span>Stitched loop by loop</span><span>Made in Sri Lanka</span><span>One of a kind</span><span>Worn like a story</span></div></div>
+<sc-for list="{{ colls }}" as="c" hint-placeholder-count="2"><section class="cl" style="background:{{ c.bg }}"><button class="clm rv" onClick="{{ c.go }}" aria-label="{{ c.aria }}"><img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy"></button>
+<div class="rv"><p class="cln">{{ c.n }}</p><h2 class="clt">{{ c.title }} <em>{{ c.em }}</em></h2><p class="cld">{{ c.desc }}</p>
+<div class="cth"><button style="display:{{ c.t1d }}" onClick="{{ c.t1o }}" aria-label="{{ c.t1n }}"><img src="{{ c.t1i }}" alt="{{ c.t1n }}"></button><button style="display:{{ c.t2d }}" onClick="{{ c.t2o }}" aria-label="{{ c.t2n }}"><img src="{{ c.t2i }}" alt="{{ c.t2n }}"></button><button style="display:{{ c.t3d }}" onClick="{{ c.t3o }}" aria-label="{{ c.t3n }}"><img src="{{ c.t3i }}" alt="{{ c.t3n }}"></button></div>
+<button class="btn" onClick="{{ c.go }}">{{ c.cta }} <i>→</i></button></div></section></sc-for>
+<section class="soon"><div class="ghost" aria-hidden="true">Soon</div><div style="position:relative;max-width:760px"><p class="ey" style="color:#D7C2AA">Coming next</p><h2 class="h2" style="color:#F8F4ED">Dresses &amp; matching sets are <em style="color:#E7B9A6">still on the hook.</em></h2><p style="margin:28px 0 36px;max-width:520px;font:400 17px/1.7 Inter,sans-serif;color:#EFE6D9">We are stitching the first dresses and two-piece sets now. Tell us what you would like to see, and we will message you the moment they land.</p><div style="display:flex;gap:16px;flex-wrap:wrap"><button class="btn" onClick="{{ goContact }}">Get notified <i>→</i></button><button class="btn lt" onClick="{{ goShop }}">Shop what is ready</button></div></div></section>
+</div></sc-if>
+<sc-if value="{{ isStory }}"><div class="pgin">
+<section class="sp" style="background:#F8F4ED;padding-top:88px;padding-bottom:120px"><div class="crumb"><button onClick="{{ goHome }}">Home</button><i></i><span>Our Story</span></div>
+<div class="two" style="gap:72px">
+<div><h1 class="big"><span class="lw" style="--d:.05s"><span>Slow,</span></span><span class="lw" style="--d:.18s"><span>on <em>purpose.</em></span></span></h1>
+<p class="fi" style="--d:.55s;margin:36px 0 36px;max-width:480px;font:400 18px/1.75 Inter,sans-serif;color:#5B463B">Handmade crochet takes hours that no machine can shorten. Each piece begins as a sketch and a single thread, and ends as something nobody else will be wearing. [YOUR STORY: a few honest lines about who you are and why you started.]</p>
+<div class="fi" style="--d:.7s;display:flex;gap:16px;flex-wrap:wrap"><button class="btn" onClick="{{ goShop }}">Shop the pieces <i>→</i></button><button class="lnk" onClick="{{ goContact }}">Talk to the maker</button></div></div>
+<div class="fi" style="--d:.3s;position:relative;height:680px;margin-bottom:40px"><div style="position:absolute;top:0;left:0;right:80px;bottom:0;overflow:hidden"><img class="ph sf s0" src="./assets/d3decdf70900a796b31ddb225f383df7.jpg" alt="Woman wearing a handmade terracotta crochet top on the beach at sunset" style="object-fit:cover;object-position:50% 25%;animation-delay:-1s"><img class="ph sf" src="./assets/c059ea876b6f69af307302069f675f6d.jpg" alt="Woman in a handmade turquoise crochet top in a sunlit garden" style="object-fit:cover;object-position:50% 22%;animation-delay:4s"><img class="ph sf" src="./assets/4a4e5e02aeeb4c9d8b12b16d5f07d650.jpg" alt="Woman in a handmade yellow crochet top on a veranda" style="object-fit:cover;object-position:50% 20%;animation-delay:9s"><img class="ph sf" src="./assets/b78afa66bf632d5c4b3f463ffe5aeff4.jpg" alt="Woman in a handmade striped crochet sweater by a window" style="object-fit:cover;object-position:50% 25%;animation-delay:14s"></div><div style="position:absolute;right:0;bottom:-40px;width:42%;height:260px;border:8px solid #F8F4ED;box-sizing:border-box;overflow:hidden"><img class="ph sf s0" src="./assets/aec6d282100cb7abe153953d9552f8f3.jpg" alt="Close-up of the terracotta crochet stitching" style="object-fit:cover;object-position:50% 50%;animation-delay:-1s"><img class="ph sf" src="./assets/474ddf633b546d49b3944186a4947602.jpg" alt="Close-up of the turquoise wave-stitch crochet" style="object-fit:cover;object-position:50% 50%;animation-delay:4s"><img class="ph sf" src="./assets/dbc66d3dfadadbe7a3c97be38ca8735d.jpg" alt="Close-up of the yellow crochet stitching" style="object-fit:cover;object-position:50% 50%;animation-delay:9s"><img class="ph sf" src="./assets/d06f7117c85ed51321b5b471a158de84.jpg" alt="Close-up of the striped mesh crochet" style="object-fit:cover;object-position:50% 50%;animation-delay:14s"></div></div>
+</div></section>
+<section class="nums"><div class="rv"><b>1 pair</b><span>of hands behind every piece</span></div><div class="rv"><b>0</b><span>machines, shortcuts or factories</span></div><div class="rv"><b>1 of 1</b><span>stitched in small batches</span></div></section>
+<section class="sp" style="background:#EFE6D9"><div class="two" style="align-items:start"><div class="rv" style="position:sticky;top:120px"><p class="ey">The process</p><h2 class="h2">From a thread to a keepsake.</h2><p style="margin:28px 0 0;max-width:420px;font:400 17px/1.7 Inter,sans-serif;color:#5B463B">Five quiet steps, always in the same order, always by the same two hands.</p></div>
+<div><div class="row rv"><i>01</i><div><h3>Sketch &amp; colour</h3><p>Every piece starts on paper, with a palette pulled from clay, sand, spice and sea.</p></div></div>
+<div class="row rv"><i>02</i><div><h3>Chosen yarn</h3><p>Soft, breathable fibres in earthy tones that hold their shape and colour.</p></div></div>
+<div class="row rv"><i>03</i><div><h3>Stitched loop by loop</h3><p>No machines, no shortcuts. Tension and pattern are checked as each row grows.</p></div></div>
+<div class="row rv"><i>04</i><div><h3>Finished by hand</h3><p>Edges, ends and fit are refined one piece at a time.</p></div></div>
+<div class="row rv" style="border-bottom:1px solid #D7C2AA"><i>05</i><div><h3>Packed with care</h3><p>Wrapped and sent to your door, ready to be worn and loved.</p></div></div></div></div></section>
+<section class="quote"><p class="rv">“Nobody else will be wearing it.”</p><small class="rv">The promise behind every loop</small></section>
+<section class="sp" style="background:#fff"><div class="two"><div class="rv"><div class="mk"><span>[ Photo of the maker<br>at work ]</span></div></div><div class="rv"><p class="ey">The maker</p><h2 class="h2">[Your name], <em style="color:#A95740">and a very patient hook.</em></h2><p style="margin:28px 0 0;max-width:480px;font:400 17px/1.75 Inter,sans-serif;color:#5B463B">[YOUR STORY: where you learned to crochet, what you love about it, and what you hope each person feels when they put a piece on for the first time.]</p></div></div>
+<div class="vals"><div class="rv"><h4>Chosen yarn</h4><p>Only soft, breathable fibres that feel as good as they look.</p></div><div class="rv"><h4>Made to measure</h4><p>Need a different size or length? We stitch it to fit you.</p></div><div class="rv"><h4>Small batches</h4><p>Limited runs keep every piece personal and never mass-produced.</p></div></div>
+<div class="band rv"><h3>Ready to find <em>your</em> piece?</h3><button class="btn" onClick="{{ goShop }}">Shop the collection <i>→</i></button></div></section>
+</div></sc-if>
+<sc-if value="{{ isContact }}"><div class="pgin">
+<section class="phd" style="background:#F8F4ED;padding-bottom:72px"><div class="crumb"><button onClick="{{ goHome }}">Home</button><i></i><span>Contact</span></div>
+<h1 class="h1"><span class="lw" style="--d:.05s"><span>Let's talk</span></span><span class="lw" style="--d:.18s"><span>about <em>your piece.</em></span></span></h1>
+<p class="lede fi" style="--d:.5s">Questions about sizing, colours or a custom order? Message us on WhatsApp and the maker replies personally.</p><div class="bigno" aria-hidden="true">04</div></section>
+<section class="sp" style="background:#EFE6D9;padding-top:88px;padding-bottom:104px"><div class="ct">
+<div class="rv"><div class="cc"><small>WhatsApp</small><div><b>[Phone number]</b><span>Fastest way to order or ask a question</span></div></div><div class="cc"><small>Instagram</small><div><b>@yourhandle</b><span>New pieces and behind the scenes</span></div></div><div class="cc"><small>Email</small><div><b>[Email address]</b><span>For wholesale and collaborations</span></div></div><div class="cc"><small>Studio</small><div><b>[City], Sri Lanka</b><span>Mon to Sat, 9am to 6pm. Pick-up by appointment.</span></div></div>
+<a class="btn" style="margin-top:36px" target="_blank" rel="noopener" href="{{ waHello }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3 4.2c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5H9Z"></path></svg> Chat on WhatsApp</a></div>
+<div class="form rv"><h3>Send a message</h3><p style="margin:0 0 32px;font:400 15px/1.6 Inter,sans-serif;color:#7A6355">Your message opens in WhatsApp, ready to send.</p>
+<span class="flab">Your name</span><input class="fld" value="{{ cName }}" onChange="{{ setCName }}" placeholder="Nimali">
+<span class="flab">What is it about?</span><div class="grp" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 28px"><sc-for list="{{ topics }}" as="t" hint-placeholder-count="4"><button class="chip" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+<span class="flab">Message</span><textarea class="fld" style="min-height:110px;resize:vertical" value="{{ cMsg }}" onChange="{{ setCMsg }}" placeholder="Tell us about the piece, size or colour you have in mind"></textarea>
+<a class="btn" style="width:100%;box-sizing:border-box" target="_blank" rel="noopener" href="{{ cWa }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3 4.2c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5H9Z"></path></svg> Send via WhatsApp</a></div></div></section>
+<section class="sp" style="background:#F8F4ED"><div class="two" style="align-items:start"><div class="rv"><p class="ey">Good to know</p><h2 class="h2">Questions, <em style="color:#A95740">answered.</em></h2></div><div><sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4"><div class="faq rv"><button class="fq" aria-expanded="{{ f.open }}" onClick="{{ f.tog }}"><span>{{ f.q }}</span><i></i></button><div class="{{ f.cls }}"><div><p>{{ f.a }}</p></div></div></div></sc-for></div></div></section>
+</div></sc-if>
+<sc-if value="{{ isBag }}"><div class="pgin">
+<section class="phd" style="background:#F8F4ED;padding-bottom:36px"><div class="crumb"><button onClick="{{ goHome }}">Home</button><i></i><span>Bag</span></div>
+<h1 class="h1"><span class="lw" style="--d:.05s"><span>Your <em>bag.</em></span></span></h1><p class="lede fi" style="--d:.4s">{{ bagLede }}</p></section>
+<section class="sp" style="background:#F8F4ED;padding-top:24px;padding-bottom:104px">
+<div class="pst"><span class="on">1 · Your bag</span><span>2 · Confirm on WhatsApp</span><span>3 · We stitch &amp; deliver</span></div>
+<sc-if value="{{ bagHas }}"><div class="bgl"><div><sc-for list="{{ lines }}" as="l" hint-placeholder-count="2"><div class="bl"><button class="blt" onClick="{{ l.open }}" aria-label="{{ l.name }}"><img src="{{ l.img }}" alt="{{ l.name }}"></button>
+<div><h3>{{ l.name }}</h3><div class="mt">{{ l.meta }}</div><div class="qt"><button onClick="{{ l.dec }}" aria-label="Fewer">−</button><span>{{ l.qty }}</span><button onClick="{{ l.inc }}" aria-label="More">+</button></div></div>
+<div><div class="lp">{{ l.total }}</div><button class="rm" onClick="{{ l.rm }}">Remove</button></div></div></sc-for></div>
+<aside class="sum"><h3>Order summary</h3><div class="sr"><span>Pieces</span><span>{{ itemCount }}</span></div><div class="sr"><span>Subtotal</span><span>{{ subtotal }}</span></div><div class="sr"><span>Delivery</span><span>Quoted on WhatsApp</span></div><div class="sr t"><span>Total</span><b>{{ subtotal }}</b></div>
+<textarea value="{{ note }}" onChange="{{ setNote }}" placeholder="Add a note: colour wish, measurements, a date you need it by" aria-label="Order note"></textarea>
+<a class="btn" style="width:100%;box-sizing:border-box" target="_blank" rel="noopener" href="{{ bagWa }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3 4.2c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5H9Z"></path></svg> Order on WhatsApp</a>
+<p style="margin:16px 0 0;font:400 13px/1.6 Inter,sans-serif;color:#7A6355;text-align:center">No payment taken here. We confirm stock, delivery and payment with you on WhatsApp.</p>
+<button class="lnk" style="margin:20px auto 0;display:block" onClick="{{ goShop }}">Continue shopping</button></aside></div></sc-if>
+<sc-if value="{{ bagEmpty }}"><div class="empt"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#A95740" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><h3>Your bag is empty</h3><p>Nothing here yet. Browse the shop and add something handmade you love.</p><button class="btn" onClick="{{ goShop }}">Browse the shop <i>→</i></button></div></sc-if>
+<div style="margin-top:96px"><p class="ey">You may also like</p><h2 class="h2" style="margin-bottom:40px">Stitched for you.</h2><div class="rc"><sc-for list="{{ recs }}" as="p" hint-placeholder-count="3"><article class="{{ p.scCls }}"><button class="stile" onClick="{{ p.open }}" aria-label="{{ p.aria }}"><span class="{{ p.statCls }}"><i></i>{{ p.status }}</span><img class="s1" src="{{ p.img }}" alt="{{ p.name }}" loading="lazy"><img class="s2" src="{{ p.model }}" alt="" style="display:{{ p.mdlDisp }}" loading="lazy"><span class="sqv">Quick view</span></button><div class="sinfo"><div><h3>{{ p.name }}</h3><span class="pp">{{ p.priceTxt }}</span><span class="cl2">{{ p.color }}</span></div><button class="add" onClick="{{ p.add }}">+ Add</button></div></article></sc-for></div></div>
+</section></div></sc-if>
+<footer class="sp" style="background:#392820;padding-bottom:40px">
+<div class="fg">
+<div><div style="font:500 28px/1 'Cormorant Garamond',serif;letter-spacing:.22em;color:#F8F4ED">YOUR LABEL</div><p style="margin:20px 0 0;max-width:300px;font:400 15px/1.7 Inter,sans-serif;color:#D7C2AA">Handmade crochet fashion, stitched in Sri Lanka.</p></div>
+<div><p class="fh">Navigate</p><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button class="fl" onClick="{{ n.go }}">{{ n.label }}</button></sc-for><button class="fl" onClick="{{ goBag }}">Bag</button></div>
+<div><p class="fh">Contact</p><span class="fl">[Phone number]</span><span class="fl">[Email address]</span><span class="fl">[City, Sri Lanka]</span></div>
+<div><p class="fh">Follow</p><a class="fl" href="#">Instagram</a><a class="fl" target="_blank" rel="noopener" href="{{ waHello }}">WhatsApp</a></div>
+</div>
+<div style="margin-top:72px;padding-top:24px;border-top:1px solid #5A3F33;font:400 13px/1.5 Inter,sans-serif;color:#D7C2AA">© 2026 YOUR LABEL. All rights reserved.</div>
+</footer>
+<sc-if value="{{ menuOpen }}"><div class="mnu"><button class="mx" onClick="{{ closeMenu }}" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button class="ml" onClick="{{ n.go }}">{{ n.label }}</button></sc-for><button class="ml" onClick="{{ goBag }}">Bag</button></div></sc-if>
+<sc-if value="{{ modalOpen }}"><div class="pm"><button class="pmx" onClick="{{ closeModal }}" aria-label="Close"></button>
+<div class="pmb" role="dialog" aria-modal="true" aria-label="{{ m.name }}"><button class="pmc" onClick="{{ closeModal }}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<div class="pmm"><img class="a1" src="{{ m.img }}" alt="{{ m.name }}" style="opacity:{{ m.o1 }}"><img class="a2" src="{{ m.model }}" alt="{{ m.name }} on model" style="opacity:{{ m.o2 }};display:{{ m.mdlDisp }}"><div class="pmt" style="display:{{ m.mdlDisp }}"><button aria-pressed="{{ m.tabA }}" onClick="{{ m.showA }}">The piece</button><button aria-pressed="{{ m.tabB }}" onClick="{{ m.showB }}">On model</button></div></div>
+<div class="pmi"><p class="ey" style="margin:0 0 14px">{{ m.cat }}</p><h3>{{ m.name }}</h3><div class="pr">{{ m.priceTxt }}</div><p>{{ m.blurb }}</p>
+<span class="lab">Size</span><div class="szs"><sc-for list="{{ m.sizes }}" as="z" hint-placeholder-count="5"><button class="sz" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div>
+<div class="pmr"><div class="qt"><button onClick="{{ m.dec }}" aria-label="Fewer">−</button><span>{{ m.qty }}</span><button onClick="{{ m.inc }}" aria-label="More">+</button></div><button class="btn" style="flex:1" onClick="{{ m.addBtn }}">Add to bag</button></div>
+<a class="lnk" style="margin-top:22px;align-self:flex-start" target="_blank" rel="noopener" href="{{ m.wa }}">Order this on WhatsApp</a>
+<ul class="dl"><li>Colour: {{ m.color }}</li><li>Handmade in Sri Lanka, one piece at a time</li><li>Made to measure on request</li><li>[Yarn &amp; care details]</li></ul></div></div></div></sc-if>
+<sc-if value="{{ toast }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ goBag }}">View bag</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5800}}'>
+const PHONE='94770000000',BRAND='Your Label',LS='crochet-boutique-b-v1';
+const money=n=>'LKR '+Number(n).toLocaleString('en-US');
+const U=id=>'/_blob/'+id;
+const BEACH=U('d3decdf70900a796b31ddb225f383df7'),TEAL=U('c059ea876b6f69af307302069f675f6d'),YEL=U('4a4e5e02aeeb4c9d8b12b16d5f07d650'),STR=U('b78afa66bf632d5c4b3f463ffe5aeff4');
+const P=[
+{id:'berry',name:'Berry Stripe Pullover',cat:'Sweaters',price:18500,status:'Available',color:'Berry, rose & sand',img:U('5bdf622d0f54052f5793b55b11b989d3'),model:'',blurb:'A generous, balloon-sleeved pullover worked in warm bands of berry, rose and sand. Soft, open and made to be lived in.'},
+{id:'harvest',name:'Harvest Mesh Sweater',cat:'Sweaters',price:16500,status:'Available',color:'Mustard, rust & spice',img:U('d78f3ad62e7db6945486f5b1392a15f2'),model:STR,blurb:'An airy mesh sweater in mustard, rust and spice stripes. Light enough for warm evenings, striking enough to be the whole outfit.'},
+{id:'seafoam',name:'Seafoam Wave Top',cat:'Tops',price:15800,status:'Available',color:'Seafoam ombre',img:U('4b692d2bfd3060ddf8872beab97d77c9'),model:TEAL,blurb:'A scalloped wave-stitch top with long bell sleeves, dyed in a soft seafoam ombre that shifts as you move.'},
+{id:'marigold',name:'Marigold Ruffle Top',cat:'Tops',price:6500,status:'Available',color:'Marigold',img:U('3b3dfcbfec7b11534c062d26661b81a2'),model:YEL,blurb:'A fitted crop top with hand-shaped ruffle straps, stitched in a sunny marigold. Made to order in your size.'},
+{id:'terracotta',name:'Terracotta Ruffle Top',cat:'Tops',price:6500,status:'Available',color:'Terracotta',img:U('3b08fa3d3f73a9bcae54667543b99bcd'),model:BEACH,blurb:'Our signature ruffle strap top in warm terracotta. Dense, textural stitching and a flattering square neckline.'}
+];
+const SIZES=['XS','S','M','L','XL'];
+const NAV=[['home','Home'],['shop','Shop'],['collections','Collections'],['story','Our Story'],['contact','Contact']];
+const FAQS=[
+['How long does a made-to-order piece take?','Most pieces are stitched within [2 to 3 weeks]. We will confirm the exact timing on WhatsApp before you pay.'],
+['Can I change the size or colour?','Yes. Add a note to your bag or message us. We can adjust length, fit and often colour to suit you.'],
+['How does ordering work?','Add pieces to your bag and send the order to us on WhatsApp. We confirm stock, delivery and payment with you directly. No account and no card details on the site.'],
+['Where do you deliver?','We deliver across Sri Lanka, with international orders on request. Delivery fees are quoted when we confirm your order.'],
+['How should I care for my piece?','Hand wash cool, reshape flat and dry in the shade. Never wring or hang a crochet piece.']
+];
+class Component extends DCLogic {
+constructor(p){super(p);
+let saved={};try{saved=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+this.state={w:0,page:'home',filter:'All',sort:'Featured',modal:'',mi:0,msize:'M',mqty:1,bag:Array.isArray(saved.bag)?saved.bag:[],note:'',cName:'',cTopic:'Order help',cMsg:'',faq:0,menu:false,toast:''};
+this.v=[React.createRef(),React.createRef(),React.createRef()];this.root=React.createRef();}
+nx(k){const n=(k+1)%3;this.setState({w:n});const e=this.v[n].current;if(!e)return;e.currentTime=0;const q=e.play();if(q&&q.catch)q.catch(()=>{})}
+componentDidMount(){
+const go=()=>{if(this.state.page!=='home')return;const e=this.v[this.state.w].current;if(!e)return;e.muted=true;if(e.paused){const q=e.play();if(q&&q.catch)q.catch(()=>{})}};
+this.vgo=go;go();this.k=setInterval(go,1500);setTimeout(()=>clearInterval(this.k),9000);
+this.u=()=>go();window.addEventListener('pointerdown',this.u,{once:true});window.addEventListener('scroll',this.u,{once:true,capture:true});
+this.esc=e=>{if(e.key==='Escape'){if(this.state.modal)this.setState({modal:''});else if(this.state.menu)this.setState({menu:false})}};
+window.addEventListener('keydown',this.esc);
+}
+componentDidUpdate(prev){if(this.state.page==='home'&&prev&&prev.page!==this.state.page&&this.vgo)setTimeout(this.vgo,60)}
+componentWillUnmount(){clearInterval(this.k);clearTimeout(this.tt);window.removeEventListener('pointerdown',this.u);window.removeEventListener('keydown',this.esc)}
+pd(e){if(e&&e.preventDefault)e.preventDefault()}
+go(page,extra){return e=>{this.pd(e);this.setState(Object.assign({page,menu:false,modal:'',toast:''},extra||{}),()=>{const r=this.root.current;if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView()})}}
+persist(bag){this.setState({bag},()=>{try{localStorage.setItem(LS,JSON.stringify({bag:this.state.bag}))}catch(e){}})}
+say(t){clearTimeout(this.tt);this.setState({toast:t});this.tt=setTimeout(()=>this.setState({toast:''}),3200)}
+add(id,size,qty){const bag=this.state.bag.map(b=>Object.assign({},b)),f=bag.find(b=>b.id===id&&b.size===size);if(f)f.qty=Math.min(9,f.qty+qty);else bag.push({id,size,qty});this.persist(bag);const p=P.find(x=>x.id===id);this.say((p?p.name:'Item')+' added to your bag')}
+wa(text){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(text)}
+view(p,cls){const mo=!!p.model;return {id:p.id,name:p.name,cat:p.cat,color:p.color,status:p.status,priceTxt:money(p.price),img:p.img,model:mo?p.model:p.img,mdlDisp:mo?'block':'none',blurb:p.blurb,
+cls:'prod rv'+(mo?'':' nm'),scCls:'sc rv'+(mo?'':' nm'),statCls:'stat'+(p.status==='Made to order'?' mo':p.status==='Out of stock'?' so':''),aria:'View '+p.name,
+open:e=>{this.pd(e);this.setState({modal:p.id,mi:0,msize:'M',mqty:1})},
+add:e=>{this.pd(e);if(e&&e.stopPropagation)e.stopPropagation();this.add(p.id,'M',1)}}}
+renderVals(){
+const s=this.state,w=s.w,pg=s.page;
+const bagLines=s.bag.map((b,i)=>({b,i,p:P.find(x=>x.id===b.id)})).filter(x=>x.p);
+const count=bagLines.reduce((a,x)=>a+x.b.qty,0),total=bagLines.reduce((a,x)=>a+x.b.qty*x.p.price,0);
+const nav=NAV.map(([k,l])=>({label:l,cur:pg===k?'page':'',go:this.go(k,k==='shop'?{filter:'All'}:null)}));
+let list=P.filter(p=>s.filter==='All'||p.cat===s.filter);
+if(s.sort==='Price: low to high')list=list.slice().sort((a,b)=>a.price-b.price);
+if(s.sort==='Price: high to low')list=list.slice().sort((a,b)=>b.price-a.price);
+const mp=P.find(x=>x.id===s.modal)||P[0],mv=this.view(mp);
+const m=Object.assign({},mv,{o1:s.mi===0||!mp.model?1:0,o2:s.mi===1&&mp.model?1:0,tabA:s.mi===0,tabB:s.mi===1,
+showA:()=>this.setState({mi:0}),showB:()=>this.setState({mi:1}),
+sizes:SIZES.map(z=>({label:z,on:s.msize===z,pick:()=>this.setState({msize:z})})),
+qty:s.mqty,dec:()=>this.setState({mqty:Math.max(1,s.mqty-1)}),inc:()=>this.setState({mqty:Math.min(9,s.mqty+1)}),
+addBtn:()=>{this.add(mp.id,s.msize,s.mqty);this.setState({modal:''})},
+wa:this.wa('Hello '+BRAND+'! I would like to order the '+mp.name+' (size '+s.msize+', qty '+s.mqty+', '+money(mp.price*s.mqty)+'). Is it available?')});
+const mkc=(n,title,em,desc,img,alt,cat,ids,cls,bg,cta)=>{const it=ids.map(id=>P.find(x=>x.id===id));const t=k=>it[k]||null;
+return {n,title,em,desc,img,alt,cls,bg,cta,aria:'Shop '+cat,go:this.go('shop',{filter:cat}),
+t1d:t(0)?'block':'none',t1i:t(0)?t(0).img:'',t1n:t(0)?t(0).name:'',t1o:t(0)?(()=>this.setState({modal:t(0).id,mi:0,msize:'M',mqty:1})):(()=>{}),
+t2d:t(1)?'block':'none',t2i:t(1)?t(1).img:'',t2n:t(1)?t(1).name:'',t2o:t(1)?(()=>this.setState({modal:t(1).id,mi:0,msize:'M',mqty:1})):(()=>{}),
+t3d:t(2)?'block':'none',t3i:t(2)?t(2).img:'',t3n:t(2)?t(2).name:'',t3o:t(2)?(()=>this.setState({modal:t(2).id,mi:0,msize:'M',mqty:1})):(()=>{})}};
+const colls=[
+mkc('01','Crochet','Tops','Ruffle straps, wave stitches and sun-warmed colours. Light, fitted pieces for long, warm days.',BEACH,'Woman in a terracotta crochet top on a beach at sunset','Tops',['seafoam','marigold','terracotta'],'cl','#F8F4ED','Shop the tops'),
+mkc('02','Sweaters &','Pullovers','Generous shapes in earthy bands of colour. Open mesh and balloon sleeves for cooler evenings.',STR,'Woman in a striped crochet sweater by a window','Sweaters',['berry','harvest'],'cl rev','#EFE6D9','Shop the sweaters')];
+const recIds=P.filter(p=>!bagLines.some(x=>x.p.id===p.id)).slice(0,3);
+const waBag='Hello '+BRAND+'! I would like to order:\n'+bagLines.map(x=>'• '+x.p.name+' (size '+x.b.size+') x '+x.b.qty+' = '+money(x.b.qty*x.p.price)).join('\n')+'\n\nTotal: '+money(total)+(s.note?'\nNote: '+s.note:'')+'\n\nPlease confirm availability and delivery.';
+const topics=['Order help','Sizing','Custom piece','Wholesale'];
+return {
+v1:this.v[0],v2:this.v[1],v3:this.v[2],o1:w===0?1:0,o2:w===1?1:0,o3:w===2?1:0,end1:()=>this.nx(0),end2:()=>this.nx(1),end3:()=>this.nx(2),
+root:this.root,isHome:pg==='home',notHome:pg!=='home',isShop:pg==='shop',isColl:pg==='collections',isStory:pg==='story',isContact:pg==='contact',isBag:pg==='bag',
+nav,goHome:this.go('home'),goShop:this.go('shop',{filter:'All'}),goTops:this.go('shop',{filter:'Tops'}),goColl:this.go('collections'),goStory:this.go('story'),goContact:this.go('contact'),goBag:this.go('bag'),
+bagCount:String(count),bagCls:count?'bdg':'bdg z',openMenu:()=>this.setState({menu:true}),closeMenu:()=>this.setState({menu:false}),menuOpen:s.menu,
+homeList:P.map(p=>this.view(p)),
+shopLede:list.length+(list.length===1?' piece':' pieces')+' ready to order. Each one is stitched by hand in Sri Lanka, in small batches.',
+cats:['All','Tops','Sweaters'].map(c=>({label:c,on:s.filter===c,pick:()=>this.setState({filter:c})})),
+sorts:['Featured','Price: low to high','Price: high to low'].map(c=>({label:c,on:s.sort===c,pick:()=>this.setState({sort:c})})),
+shopList:list.map(p=>this.view(p)),
+colls,
+modalOpen:!!s.modal,m,closeModal:()=>this.setState({modal:''}),toast:s.toast,
+waHello:this.wa('Hello '+BRAND+'! I have a question.'),
+cName:s.cName,setCName:e=>this.setState({cName:e.target.value}),cMsg:s.cMsg,setCMsg:e=>this.setState({cMsg:e.target.value}),
+topics:topics.map(t=>({label:t,on:s.cTopic===t,pick:()=>this.setState({cTopic:t})})),
+cWa:this.wa('Hello '+BRAND+'! '+(s.cName?'I am '+s.cName+'. ':'')+'Topic: '+s.cTopic+'.'+(s.cMsg?' '+s.cMsg:'')),
+faqs:FAQS.map((f,i)=>({q:f[0],a:f[1],open:s.faq===i?'true':'false',cls:s.faq===i?'fa o':'fa',tog:()=>this.setState({faq:s.faq===i?-1:i})})),
+bagHas:count>0,bagEmpty:count===0,itemCount:String(count),subtotal:money(total),
+bagLede:count?count+(count===1?' piece':' pieces')+' ready to send to WhatsApp.':'Nothing here yet.',
+note:s.note,setNote:e=>this.setState({note:e.target.value}),bagWa:this.wa(waBag),
+lines:bagLines.map(x=>({name:x.p.name,img:x.p.img,meta:'Size '+x.b.size+' · '+x.p.color,qty:x.b.qty,total:money(x.b.qty*x.p.price),
+open:()=>this.setState({modal:x.p.id,mi:0,msize:x.b.size,mqty:1}),
+dec:()=>{const bag=s.bag.map(b=>Object.assign({},b));bag[x.i].qty=Math.max(1,bag[x.i].qty-1);this.persist(bag)},
+inc:()=>{const bag=s.bag.map(b=>Object.assign({},b));bag[x.i].qty=Math.min(9,bag[x.i].qty+1);this.persist(bag)},
+rm:()=>this.persist(s.bag.filter((b,k)=>k!==x.i))})),
+recs:recIds.map(p=>this.view(p))
+};
+}
+}
+</script>
+</body>
+</html>
