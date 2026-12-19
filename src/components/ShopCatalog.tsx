@@ -2,14 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import type { Product, ProductSize } from "@/data/products";
+import type {
+  InteractiveProductItem,
+  ProductSize,
+} from "@/lib/product-types";
 import { useBag } from "@/components/BagProvider";
 import { ProductCard } from "@/components/ProductCard";
 import { QuickViewModal } from "@/components/QuickViewModal";
 
 export interface ShopCatalogProps {
-  products: Product[];
-  initialProduct?: Product | null;
+  products: InteractiveProductItem[];
+  initialProduct?: InteractiveProductItem | null;
 }
 
 export function ShopCatalog({
@@ -17,9 +20,8 @@ export function ShopCatalog({
   initialProduct = null,
 }: ShopCatalogProps) {
   const { add } = useBag();
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(
-    initialProduct,
-  );
+  const [selectedProduct, setSelectedProduct] =
+    useState<InteractiveProductItem | null>(initialProduct);
   const [toastMessage, setToastMessage] = useState<string>("");
   const toastTimerRef = useRef<number | null>(null);
 
@@ -42,7 +44,7 @@ export function ShopCatalog({
   }, []);
 
   const handleAddToBag = useCallback(
-    (product: Product, size: ProductSize = "M", qty = 1) => {
+    (product: InteractiveProductItem, size: ProductSize = "M", qty = 1) => {
       add(product.id, size, qty);
       showToast(`${product.name} added to your bag`);
     },

@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { getProductById, type ProductSize } from "@/data/products";
+import type { ProductSize } from "@/lib/product-types";
 
 export const BAG_STORAGE_KEY = "crochet-boutique-b-v1";
 const MAX_QTY = 9;
@@ -129,7 +129,12 @@ function getServerSnapshot(): BagItem[] {
 
 const BagContext = createContext<BagContextValue | null>(null);
 
-export function BagProvider({ children }: { children: ReactNode }) {
+export interface BagProviderProps {
+  priceMap: Record<string, number>;
+  children: ReactNode;
+}
+
+export function BagProvider({ priceMap, children }: BagProviderProps) {
   const items = useSyncExternalStore(
     subscribe,
     readBagFromStorage,
@@ -195,14 +200,14 @@ export function BagProvider({ children }: { children: ReactNode }) {
     let totalAmount = 0;
 
     for (const item of items) {
-      const product = getProductById(item.id);
-      if (!product) continue;
+      const price = priceMap[item.id];
+      if (typeof price !== "number") continue;
       totalCount += item.qty;
-      totalAmount += item.qty * product.price;
+      totalAmount += item.qty * price;
     }
 
     return { count: totalCount, subtotal: totalAmount };
-  }, [items]);
+  }, [items, priceMap]);
 
   const value = useMemo<BagContextValue>(
     () => ({

@@ -4,17 +4,30 @@ export interface FaqItem {
 }
 
 const DEFAULT_WHATSAPP_NUMBER = "94770000000";
+const DEFAULT_SITE_URL = "https://crochet-boutique.example.com";
 
 function normalizeWhatsAppNumber(raw: string | undefined): string {
   const digits = (raw ?? "").replace(/\D/g, "");
   return digits.length > 0 ? digits : DEFAULT_WHATSAPP_NUMBER;
 }
 
+function normalizeSiteUrl(raw: string | undefined): string {
+  const trimmed = (raw ?? "").trim().replace(/\/+$/, "");
+  if (!trimmed) return DEFAULT_SITE_URL;
+  try {
+    return new URL(trimmed).toString().replace(/\/+$/, "");
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
 const rawEnvNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim();
+const resolvedSiteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const SITE_CONFIG = {
   brandName: "Your Label",
   wordmark: "YOUR LABEL",
+  siteUrl: resolvedSiteUrl,
   whatsappNumber: normalizeWhatsAppNumber(rawEnvNumber),
   whatsappDisplay: rawEnvNumber || "[Phone number]",
   instagramHandle: "@yourhandle",
@@ -23,6 +36,13 @@ export const SITE_CONFIG = {
   studioCity: "[City], Sri Lanka",
   studioHours: "Mon to Sat, 9am to 6pm. Pick-up by appointment.",
 } as const;
+
+export function buildAbsoluteUrl(pathname: string): string {
+  const normalizedPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return normalizedPath === "/"
+    ? SITE_CONFIG.siteUrl
+    : `${SITE_CONFIG.siteUrl}${normalizedPath}`;
+}
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(

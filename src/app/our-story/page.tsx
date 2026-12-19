@@ -14,11 +14,17 @@ import {
   STORY_STATS,
   STORY_VALUES,
 } from "@/data/story";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: STORY_META.title,
-  description: STORY_META.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: STORY_META.title,
+    description: STORY_META.description,
+    path: "/our-story",
+    image: "/images/4a4e5e02aeeb4c9d8b12b16d5f07d650.jpg",
+    imageAlt: "Woman wearing a handmade marigold crochet top on a veranda",
+  });
+}
 
 export default function OurStoryPage() {
   return (

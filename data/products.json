@@ -1,0 +1,127 @@
+[
+  {
+    "id": "berry",
+    "slug": "berry-stripe-pullover",
+    "name": "Berry Stripe Pullover",
+    "price": 18500,
+    "category": "Sweaters",
+    "color": "Berry, rose & sand",
+    "description": "A generous, balloon-sleeved pullover worked in warm bands of berry, rose and sand. Soft, open and made to be lived in.",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": [
+      {
+        "role": "cutout",
+        "src": "/images/Multicolour Vintage Crochet Sweater Cutout.png",
+        "alt": "Berry Stripe Pullover handmade crochet sweater cutout in berry, rose and sand stripes"
+      }
+    ],
+    "status": "available",
+    "featured": true,
+    "sortOrder": 1,
+    "createdAt": "2026-11-10"
+  },
+  {
+    "id": "harvest",
+    "slug": "harvest-mesh-sweater",
+    "name": "Harvest Mesh Sweater",
+    "price": 16500,
+    "category": "Sweaters",
+    "color": "Mustard, rust & spice",
+    "description": "An airy mesh sweater in mustard, rust and spice stripes. Light enough for warm evenings, striking enough to be the whole outfit.",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": [
+      {
+        "role": "cutout",
+        "src": "/images/Striped Crochet Sweater Cutout.png",
+        "alt": "Harvest Mesh Sweater handmade open-mesh crochet sweater cutout in mustard, rust and spice"
+      },
+      {
+        "role": "model",
+        "src": "/images/b78afa66bf632d5c4b3f463ffe5aeff4.jpg",
+        "alt": "Woman wearing the Harvest Mesh Sweater beside a sunlit window"
+      }
+    ],
+    "status": "available",
+    "featured": true,
+    "sortOrder": 2,
+    "createdAt": "2026-11-14"
+  },
+  {
+    "id": "seafoam",
+    "slug": "seafoam-wave-top",
+    "name": "Seafoam Wave Top",
+    "price": 15800,
+    "category": "Tops",
+    "color": "Seafoam ombre",
+    "description": "A scalloped wave-stitch top with long bell sleeves, dyed in a soft seafoam ombre that shifts as you move.",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": [
+      {
+        "role": "cutout",
+        "src": "/images/Mint Aqua Crocheted Lace Sweater.png",
+        "alt": "Seafoam Wave Top handmade scalloped wave-stitch crochet top cutout in seafoam ombre"
+      },
+      {
+        "role": "model",
+        "src": "/images/c059ea876b6f69af307302069f675f6d.jpg",
+        "alt": "Woman wearing the Seafoam Wave Top in a sunlit garden"
+      }
+    ],
+    "status": "available",
+    "featured": true,
+    "sortOrder": 3,
+    "createdAt": "2026-11-18"
+  },
+  {
+    "id": "marigold",
+    "slug": "marigold-ruffle-top",
+    "name": "Marigold Ruffle Top",
+    "price": 6500,
+    "category": "Tops",
+    "color": "Marigold",
+    "description": "A fitted crop top with hand-shaped ruffle straps, stitched in a sunny marigold. Made to order in your size.",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": [
+      {
+        "role": "cutout",
+        "src": "/images/Mustard Yellow Crochet Ruffle Crop Top.png",
+        "alt": "Marigold Ruffle Top handmade crochet crop top cutout with ruffled straps in sunny marigold"
+      },
+      {
+        "role": "model",
+        "src": "/images/4a4e5e02aeeb4c9d8b12b16d5f07d650.jpg",
+        "alt": "Woman wearing the Marigold Ruffle Top on a sunlit veranda"
+      }
+    ],
+    "status": "available",
+    "featured": true,
+    "sortOrder": 4,
+    "createdAt": "2026-11-22"
+  },
+  {
+    "id": "terracotta",
+    "slug": "terracotta-ruffle-top",
+    "name": "Terracotta Ruffle Top",
+    "price": 6500,
+    "category": "Tops",
+    "color": "Terracotta",
+    "description": "Our signature ruffle strap top in warm terracotta. Dense, textural stitching and a flattering square neckline.",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": [
+      {
+        "role": "cutout",
+        "src": "/images/Deep Reddish-Brown Crochet Crop Tank Top.png",
+        "alt": "Terracotta Ruffle Top handmade crochet crop tank top cutout in warm terracotta"
+      },
+      {
+        "role": "model",
+        "src": "/images/d3decdf70900a796b31ddb225f383df7.jpg",
+        "alt": "Woman wearing the Terracotta Ruffle Top on the beach at sunset"
+      }
+    ],
+    "status": "available",
+    "featured": true,
+    "sortOrder": 5,
+    "createdAt": "2026-11-26"
+  }
+]

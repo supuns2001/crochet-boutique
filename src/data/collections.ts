@@ -1,4 +1,4 @@
-import type { ProductCategory } from "@/data/products";
+import type { ProductCategory } from "@/lib/product-types";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site";
 
 export interface CollectionSpread {

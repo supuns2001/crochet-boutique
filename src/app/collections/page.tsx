@@ -9,13 +9,20 @@ import {
   COLLECTIONS_TICKER,
   COMING_SOON_SPREAD,
 } from "@/data/collections";
-import { getProductById, type Product } from "@/data/products";
+import type { Product } from "@/lib/product-types";
+import { getProductById, getProductImages } from "@/lib/products";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Collections",
-  description:
-    "Explore our handmade crochet collections — crochet tops, sweaters and pullovers, plus custom dresses and matching sets coming soon.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: "Collections",
+    description:
+      "Explore our handmade crochet collections — crochet tops, sweaters and pullovers, plus custom dresses and matching sets coming soon.",
+    path: "/collections",
+    image: "/images/c059ea876b6f69af307302069f675f6d.jpg",
+    imageAlt: "Handmade seafoam crochet wave top in a sunlit garden",
+  });
+}
 
 export default function CollectionsPage() {
   return (
@@ -141,22 +148,25 @@ export default function CollectionsPage() {
               </p>
 
               <div className="mb-9 flex flex-wrap gap-3">
-                {products.map((product) => (
-                  <Link
-                    key={product.id}
-                    href={`/shop?category=${spread.category}&product=${product.slug}`}
-                    aria-label={`View ${product.name}`}
-                    className="relative block h-[120px] w-24 overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#F7F1E8_0%,#EADFCF_100%)] transition-[transform,box-shadow] duration-500 ease-boutique hover:-translate-y-1.5 hover:shadow-[0_20px_30px_-16px_rgba(57,40,32,0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                  >
-                    <Image
-                      src={product.images.cutout}
-                      alt={product.name}
-                      fill
-                      sizes="96px"
-                      className="object-contain p-1.5"
-                    />
-                  </Link>
-                ))}
+                {products.map((product) => {
+                  const { cutout } = getProductImages(product);
+                  return (
+                    <Link
+                      key={product.id}
+                      href={`/shop/${product.slug}`}
+                      aria-label={`View ${product.name}`}
+                      className="relative block h-[120px] w-24 overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#F7F1E8_0%,#EADFCF_100%)] transition-[transform,box-shadow] duration-500 ease-boutique hover:-translate-y-1.5 hover:shadow-[0_20px_30px_-16px_rgba(57,40,32,0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    >
+                      <Image
+                        src={cutout.src}
+                        alt={cutout.alt}
+                        fill
+                        sizes="96px"
+                        className="object-contain p-1.5"
+                      />
+                    </Link>
+                  );
+                })}
               </div>
 
               <Button href={spread.href} variant="primary" arrow>

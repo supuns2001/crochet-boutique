@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
@@ -5,7 +6,20 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { PRODUCTS } from "@/data/products";
+import { getFeatured, toHomeProductCard } from "@/lib/products";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: "YOUR LABEL — Handmade Crochet Fashion",
+    absoluteTitle: true,
+    description:
+      "One-of-one handmade crochet tops, sweaters, dresses and sets, stitched loop by loop in warm, earthy tones in Sri Lanka.",
+    path: "/",
+    image: "/images/d3decdf70900a796b31ddb225f383df7.jpg",
+    imageAlt: "Terracotta handmade crochet top on the beach at sunset",
+  });
+}
 
 const COLLECTION_CARDS = [
   {
@@ -124,6 +138,8 @@ const INSTAGRAM_TILES = [
 ] as const;
 
 export default function HomePage() {
+  const featuredProducts = getFeatured().map(toHomeProductCard);
+
   return (
     <>
       {/* Hero */}
@@ -234,12 +250,12 @@ export default function HomePage() {
         </div>
 
         <div className="product-grid-home mt-14">
-          {PRODUCTS.map((product) => (
+          {featuredProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
               variant="home"
-              href={`/shop?product=${product.slug}`}
+              href={`/shop/${product.slug}`}
             />
           ))}
         </div>

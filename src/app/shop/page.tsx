@@ -4,18 +4,28 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { ShopCatalog } from "@/components/ShopCatalog";
+import type {
+  InteractiveProductItem,
+  ProductCategory,
+} from "@/lib/product-types";
 import {
-  PRODUCTS,
+  getAllProducts,
   getProductBySlug,
-  type Product,
-  type ProductCategory,
-} from "@/data/products";
+  getProductsByCategory,
+  toInteractiveProduct,
+} from "@/lib/products";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Shop",
-  description:
-    "Browse handmade crochet tops and sweaters stitched in Sri Lanka in small batches.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: "Shop",
+    description:
+      "Browse handmade crochet tops and sweaters stitched in Sri Lanka in small batches.",
+    path: "/shop",
+    image: "/images/b78afa66bf632d5c4b3f463ffe5aeff4.jpg",
+    imageAlt: "Handmade striped crochet sweater by a sunlit window",
+  });
+}
 
 type CategoryFilter = "All" | ProductCategory;
 type SortOption = "featured" | "price-asc" | "price-desc";
@@ -93,11 +103,11 @@ function buildShopHref(category: CategoryFilter, sort: SortOption): string {
 function filterAndSortProducts(
   category: CategoryFilter,
   sort: SortOption,
-): Product[] {
+): InteractiveProductItem[] {
   const filtered =
     category === "All"
-      ? PRODUCTS.slice()
-      : PRODUCTS.filter((product) => product.category === category);
+      ? getAllProducts()
+      : getProductsByCategory(category).slice();
 
   if (sort === "price-asc") {
     filtered.sort((a, b) => a.price - b.price);
@@ -105,7 +115,7 @@ function filterAndSortProducts(
     filtered.sort((a, b) => b.price - a.price);
   }
 
-  return filtered;
+  return filtered.map(toInteractiveProduct);
 }
 
 async function ShopLede({
@@ -117,8 +127,8 @@ async function ShopLede({
   const category = parseCategory(readFirst(resolved.category));
   const count =
     category === "All"
-      ? PRODUCTS.length
-      : PRODUCTS.filter((product) => product.category === category).length;
+      ? getAllProducts().length
+      : getProductsByCategory(category).length;
 
   return (
     <p className="mt-7 max-w-[520px] font-body text-[17px] font-normal leading-[1.7] text-cocoa-soft">
@@ -139,7 +149,8 @@ async function ShopFilterAndGrid({
   const productSlug = readFirst(resolved.product);
 
   const products = filterAndSortProducts(category, sort);
-  const initialProduct = productSlug ? (getProductBySlug(productSlug) ?? null) : null;
+  const rawInitial = productSlug ? getProductBySlug(productSlug) : undefined;
+  const initialProduct = rawInitial ? toInteractiveProduct(rawInitial) : null;
 
   return (
     <>
@@ -241,6 +252,7 @@ async function ShopFilterAndGrid({
 }
 
 function ShopCatalogFallback() {
+  const allProducts = getAllProducts().map(toInteractiveProduct);
   return (
     <>
       <div className="sticky top-[68px] z-20 flex flex-wrap items-center justify-between gap-4 border-y border-sand-light bg-ivory/94 px-5 py-3.5 backdrop-blur-[10px] md:top-[77px] md:px-16">
@@ -248,7 +260,7 @@ function ShopCatalogFallback() {
         <div className="h-10 w-72 rounded-full bg-cream" />
       </div>
       <section className="bg-white px-6 pt-16 pb-[104px] md:px-16">
-        <ShopCatalog products={PRODUCTS} />
+        <ShopCatalog products={allProducts} />
       </section>
     </>
   );
@@ -259,6 +271,8 @@ export default function ShopPage({
 }: {
   searchParams: Promise<SearchParamsRecord>;
 }) {
+  const totalCount = getAllProducts().length;
+
   return (
     <div className="animate-[pgin_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none">
       {/* Page Head */}
@@ -291,8 +305,8 @@ export default function ShopPage({
         <Suspense
           fallback={
             <p className="mt-7 max-w-[520px] font-body text-[17px] font-normal leading-[1.7] text-cocoa-soft">
-              {PRODUCTS.length} pieces ready to order. Each one is stitched by
-              hand in Sri Lanka, in small batches.
+              {totalCount} pieces ready to order. Each one is stitched by hand
+              in Sri Lanka, in small batches.
             </p>
           }
         >

@@ -6,12 +6,18 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { buildWhatsAppUrl, CONTACT_FAQS, SITE_CONFIG } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Questions about sizing, colours or a custom handmade crochet piece? Chat with us on WhatsApp or send a message.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: "Contact",
+    description:
+      "Questions about sizing, colours or a custom handmade crochet piece? Chat with us on WhatsApp or send a message.",
+    path: "/contact",
+    image: "/images/48f92b2d9d821503985aa83a49735b8c.jpg",
+    imageAlt: "Handmade terracotta crochet crop top crafted in Sri Lanka",
+  });
+}
 
 const CONTACT_DETAILS = [
   {

@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import type { Product, ProductSize } from "@/data/products";
+import Link from "next/link";
+import type {
+  InteractiveProductItem,
+  ProductSize,
+} from "@/lib/product-types";
 import { formatLKR } from "@/lib/format";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site";
 
@@ -16,9 +20,13 @@ const FOCUSABLE_SELECTOR = [
 ].join(", ");
 
 export interface QuickViewModalProps {
-  product: Product;
+  product: InteractiveProductItem;
   onClose: () => void;
-  onAddToBag: (product: Product, size: ProductSize, qty: number) => void;
+  onAddToBag: (
+    product: InteractiveProductItem,
+    size: ProductSize,
+    qty: number,
+  ) => void;
 }
 
 export function QuickViewModal({
@@ -37,7 +45,7 @@ export function QuickViewModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const hasModel = Boolean(product.images.model);
+  const hasModel = Boolean(product.model);
   const isSoldOut = product.status === "sold-out";
   const showingModel = view === "model" && hasModel;
 
@@ -141,9 +149,19 @@ export function QuickViewModal({
 
         {/* Image panel */}
         <div className="relative min-h-[380px] overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#F7F1E8_0%,#EADFCF_100%)] md:min-h-[560px]">
+          {isSoldOut && (
+            <span className="absolute top-3.5 left-3.5 z-[3] inline-flex items-center gap-2 bg-ivory/95 px-3 py-2 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa">
+              <span
+                aria-hidden="true"
+                className="h-[7px] w-[7px] rounded-full bg-[#8A7467]"
+              />
+              Sold out
+            </span>
+          )}
+
           <Image
-            src={product.images.cutout}
-            alt={product.name}
+            src={product.cutout.src}
+            alt={product.cutout.alt}
             fill
             sizes="(max-width: 768px) 100vw, 520px"
             className={`object-contain p-7 transition-opacity duration-[600ms] ease-out ${
@@ -151,10 +169,10 @@ export function QuickViewModal({
             }`}
           />
 
-          {product.images.model && (
+          {product.model && (
             <Image
-              src={product.images.model}
-              alt={`${product.name} on model`}
+              src={product.model.src}
+              alt={product.model.alt}
               fill
               sizes="(max-width: 768px) 100vw, 520px"
               className={`object-cover object-[50%_22%] transition-opacity duration-[600ms] ease-out ${
@@ -203,7 +221,13 @@ export function QuickViewModal({
             id="quick-view-title"
             className="mb-2.5 font-heading text-[clamp(34px,3.4vw,48px)] font-normal leading-[1.04] text-cocoa"
           >
-            {product.name}
+            <Link
+              href={`/shop/${product.slug}`}
+              onClick={onClose}
+              className="transition-colors hover:text-terracotta"
+            >
+              {product.name}
+            </Link>
           </h2>
 
           <p className="mb-5 font-body text-[20px] font-medium leading-[1.2] text-cocoa">
@@ -274,14 +298,23 @@ export function QuickViewModal({
             </button>
           </div>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-[22px] inline-block self-start border-b border-cocoa py-3 font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
-          >
-            Order this on WhatsApp
-          </a>
+          <div className="mt-[22px] flex flex-wrap items-center gap-x-7 gap-y-2">
+            <Link
+              href={`/shop/${product.slug}`}
+              onClick={onClose}
+              className="inline-block border-b border-cocoa py-3 font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
+            >
+              View full details →
+            </Link>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block border-b border-cocoa py-3 font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
+            >
+              Order this on WhatsApp
+            </a>
+          </div>
 
           <ul className="mt-5 list-none border-t border-sand-light pt-5 font-body text-[14px] font-normal leading-[1.9] text-cocoa-soft">
             <li className="flex items-center">

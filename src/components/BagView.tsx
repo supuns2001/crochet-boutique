@@ -6,19 +6,44 @@ import Link from "next/link";
 import { useBag } from "@/components/BagProvider";
 import { ProductCard } from "@/components/ProductCard";
 import { QuickViewModal } from "@/components/QuickViewModal";
-import {
-  PRODUCTS,
-  getProductById,
-  type Product,
-  type ProductSize,
-} from "@/data/products";
-import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site";
+import type {
+  InteractiveProductItem,
+  ProductSize,
+} from "@/lib/product-types";
+import { buildWhatsAppUrl } from "@/data/site";
 import { formatLKR } from "@/lib/format";
 
-export function BagView() {
+export interface BagViewProps {
+  catalog: InteractiveProductItem[];
+}
+
+type OrderSubmissionState =
+  | { status: "idle" }
+  | { status: "submitting" }
+  | { status: "error"; message: string }
+  | { status: "success"; whatsappUrl: string; total: number };
+
+interface OrderApiSuccess {
+  ok: true;
+  total: number;
+  whatsappMessage: string;
+  whatsappUrl?: string;
+  emailSent: boolean;
+}
+
+interface OrderApiError {
+  error?: string;
+}
+
+export function BagView({ catalog }: BagViewProps) {
   const { items, add, remove, setQty, count, subtotal } = useBag();
+  const [customerName, setCustomerName] = useState("");
   const [note, setNote] = useState("");
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [orderState, setOrderState] = useState<OrderSubmissionState>({
+    status: "idle",
+  });
+  const [selectedProduct, setSelectedProduct] =
+    useState<InteractiveProductItem | null>(null);
   const [toastMessage, setToastMessage] = useState("");
   const toastTimerRef = useRef<number | null>(null);
 
@@ -40,11 +65,16 @@ export function BagView() {
     }, 3200);
   }, []);
 
+  const productById = useMemo(
+    () => new Map(catalog.map((product) => [product.id, product])),
+    [catalog],
+  );
+
   const lines = useMemo(
     () =>
       items
         .map((item) => {
-          const product = getProductById(item.id);
+          const product = productById.get(item.id);
           if (!product) return null;
           return {
             item,
@@ -53,45 +83,80 @@ export function BagView() {
           };
         })
         .filter((entry): entry is NonNullable<typeof entry> => entry !== null),
-    [items],
+    [items, productById],
   );
 
   const recommendations = useMemo(() => {
     const inBagIds = new Set(lines.map((entry) => entry.product.id));
-    return PRODUCTS.filter((product) => !inBagIds.has(product.id)).slice(0, 3);
-  }, [lines]);
-
-  const whatsappUrl = useMemo(() => {
-    const itemLines = lines
-      .map(
-        ({ product, item, lineTotal }) =>
-          `• ${product.name} (size ${item.size}) x ${item.qty} = ${formatLKR(lineTotal)}`,
-      )
-      .join("\n");
-
-    const trimmedNote = note.trim();
-    const message =
-      `Hello ${SITE_CONFIG.brandName}! I would like to order:\n` +
-      `${itemLines}\n\n` +
-      `Total: ${formatLKR(subtotal)}` +
-      (trimmedNote ? `\nNote: ${trimmedNote}` : "") +
-      `\n\nPlease confirm availability and delivery.`;
-
-    return buildWhatsAppUrl(message);
-  }, [lines, subtotal, note]);
+    return catalog.filter((product) => !inBagIds.has(product.id)).slice(0, 3);
+  }, [catalog, lines]);
 
   const handleAddToBag = useCallback(
-    (product: Product, size: ProductSize = "M", qty = 1) => {
+    (product: InteractiveProductItem, size: ProductSize = "M", qty = 1) => {
       add(product.id, size, qty);
+      setOrderState({ status: "idle" });
       showToast(`${product.name} added to your bag`);
     },
     [add, showToast],
   );
 
+  const handleSendOrder = useCallback(async () => {
+    if (lines.length === 0 || orderState.status === "submitting") return;
+
+    setOrderState({ status: "submitting" });
+
+    try {
+      const response = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: lines.map(({ product, item }) => ({
+            slug: product.slug,
+            size: item.size,
+            qty: item.qty,
+          })),
+          customerName: customerName.trim(),
+          note: note.trim(),
+        }),
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as
+        | OrderApiSuccess
+        | OrderApiError;
+
+      if (!response.ok || !("ok" in payload && payload.ok)) {
+        const errorMessage =
+          ("error" in payload && payload.error) ||
+          "We could not prepare your order right now. Please try again.";
+        setOrderState({ status: "error", message: errorMessage });
+        return;
+      }
+
+      const whatsappUrl =
+        payload.whatsappUrl || buildWhatsAppUrl(payload.whatsappMessage);
+
+      setOrderState({
+        status: "success",
+        whatsappUrl,
+        total: payload.total,
+      });
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    } catch {
+      setOrderState({
+        status: "error",
+        message:
+          "Network error while preparing your order. Please check your connection and try again.",
+      });
+    }
+  }, [customerName, lines, note, orderState.status]);
+
   const lede =
     count > 0
       ? `${count} ${count === 1 ? "piece" : "pieces"} ready to send to WhatsApp.`
       : "Nothing here yet.";
+
+  const isSubmitting = orderState.status === "submitting";
 
   return (
     <div className="animate-[pgin_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none">
@@ -131,7 +196,13 @@ export function BagView() {
           <li className="flex-1 border-t-2 border-terracotta pt-4 text-cocoa">
             1 · Your bag
           </li>
-          <li className="flex-1 border-t-2 border-beige pt-4 text-sand-placeholder">
+          <li
+            className={`flex-1 border-t-2 pt-4 ${
+              orderState.status === "success"
+                ? "border-terracotta text-cocoa"
+                : "border-beige text-sand-placeholder"
+            }`}
+          >
             2 · Confirm on WhatsApp
           </li>
           <li className="flex-1 border-t-2 border-beige pt-4 text-sand-placeholder">
@@ -157,8 +228,8 @@ export function BagView() {
                     className="relative h-[120px] w-24 cursor-pointer overflow-hidden border-0 bg-[radial-gradient(circle_at_50%_38%,#F7F1E8_0%,#EADFCF_100%)] p-0 md:h-[165px] md:w-[132px]"
                   >
                     <Image
-                      src={product.images.cutout}
-                      alt={product.name}
+                      src={product.cutout.src}
+                      alt={product.cutout.alt}
                       fill
                       sizes="(max-width: 768px) 96px, 132px"
                       className="object-contain p-2"
@@ -167,7 +238,12 @@ export function BagView() {
 
                   <div>
                     <h2 className="mb-1.5 font-heading text-[28px] font-normal leading-[1.1] text-cocoa">
-                      {product.name}
+                      <Link
+                        href={`/shop/${product.slug}`}
+                        className="transition-colors hover:text-terracotta"
+                      >
+                        {product.name}
+                      </Link>
                     </h2>
                     <p className="mb-4 font-body text-[14px] font-normal leading-[1.6] text-cocoa-muted">
                       Size {item.size} · {product.color}
@@ -177,10 +253,11 @@ export function BagView() {
                       <button
                         type="button"
                         aria-label={`Decrease quantity of ${product.name}`}
-                        disabled={item.qty <= 1}
-                        onClick={() =>
-                          setQty(item.id, item.size, Math.max(1, item.qty - 1))
-                        }
+                        disabled={item.qty <= 1 || isSubmitting}
+                        onClick={() => {
+                          setQty(item.id, item.size, Math.max(1, item.qty - 1));
+                          setOrderState({ status: "idle" });
+                        }}
                         className="flex h-[46px] w-[42px] cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         −
@@ -194,10 +271,11 @@ export function BagView() {
                       <button
                         type="button"
                         aria-label={`Increase quantity of ${product.name}`}
-                        disabled={item.qty >= 9}
-                        onClick={() =>
-                          setQty(item.id, item.size, Math.min(9, item.qty + 1))
-                        }
+                        disabled={item.qty >= 9 || isSubmitting}
+                        onClick={() => {
+                          setQty(item.id, item.size, Math.min(9, item.qty + 1));
+                          setOrderState({ status: "idle" });
+                        }}
                         className="flex h-[46px] w-[42px] cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         +
@@ -211,8 +289,12 @@ export function BagView() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => remove(item.id, item.size)}
-                      className="mt-2 inline-block cursor-pointer border-0 border-b border-sand-placeholder bg-transparent px-0 py-0.5 font-body text-[12px] font-medium leading-[1.4] tracking-[0.1em] uppercase text-cocoa-muted transition-colors hover:border-terracotta hover:text-terracotta md:mt-3.5"
+                      disabled={isSubmitting}
+                      onClick={() => {
+                        remove(item.id, item.size);
+                        setOrderState({ status: "idle" });
+                      }}
+                      className="mt-2 inline-block cursor-pointer border-0 border-b border-sand-placeholder bg-transparent px-0 py-0.5 font-body text-[12px] font-medium leading-[1.4] tracking-[0.1em] uppercase text-cocoa-muted transition-colors hover:border-terracotta hover:text-terracotta disabled:cursor-not-allowed disabled:opacity-40 md:mt-3.5"
                     >
                       Remove
                     </button>
@@ -247,22 +329,45 @@ export function BagView() {
                 </strong>
               </div>
 
-              <label htmlFor="bag-order-note" className="sr-only">
+              <label
+                htmlFor="bag-customer-name"
+                className="mt-4 mb-1.5 block font-body text-[11px] font-semibold leading-none tracking-[0.16em] uppercase text-terracotta-hover"
+              >
+                Your name (optional)
+              </label>
+              <input
+                id="bag-customer-name"
+                type="text"
+                autoComplete="name"
+                maxLength={100}
+                value={customerName}
+                disabled={isSubmitting}
+                onChange={(event) => setCustomerName(event.target.value)}
+                placeholder="Nimali"
+                className="mb-3.5 block w-full border border-beige bg-ivory px-3.5 py-2.5 font-body text-[15px] leading-[1.5] text-cocoa placeholder:text-sand-placeholder focus:border-terracotta focus:outline-none disabled:opacity-60"
+              />
+
+              <label
+                htmlFor="bag-order-note"
+                className="mb-1.5 block font-body text-[11px] font-semibold leading-none tracking-[0.16em] uppercase text-terracotta-hover"
+              >
                 Order note (optional)
               </label>
               <textarea
                 id="bag-order-note"
+                maxLength={1000}
                 value={note}
+                disabled={isSubmitting}
                 onChange={(event) => setNote(event.target.value)}
                 placeholder="Add a note: colour wish, measurements, a date you need it by"
-                className="mt-4 mb-[22px] block min-h-[88px] w-full resize-y border border-beige bg-ivory p-3.5 font-body text-[15px] leading-[1.5] text-cocoa placeholder:text-sand-placeholder focus:border-terracotta focus:outline-none"
+                className="mb-[22px] block min-h-[88px] w-full resize-y border border-beige bg-ivory p-3.5 font-body text-[15px] leading-[1.5] text-cocoa placeholder:text-sand-placeholder focus:border-terracotta focus:outline-none disabled:opacity-60"
               />
 
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 border border-terracotta bg-terracotta px-8 font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-white transition-colors duration-300 hover:border-terracotta-hover hover:bg-terracotta-hover"
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={handleSendOrder}
+                className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-3 border border-terracotta bg-terracotta px-8 font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-white transition-colors duration-300 hover:border-terracotta-hover hover:bg-terracotta-hover disabled:cursor-wait disabled:opacity-65"
               >
                 <svg
                   width="18"
@@ -273,8 +378,38 @@ export function BagView() {
                 >
                   <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3 4.2c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5H9Z" />
                 </svg>
-                Send order on WhatsApp
-              </a>
+                {isSubmitting ? "Preparing order…" : "Send order on WhatsApp"}
+              </button>
+
+              {orderState.status === "error" && (
+                <p
+                  role="alert"
+                  className="mt-4 mb-0 border border-terracotta/40 bg-ivory px-4 py-3 font-body text-[13px] font-medium leading-[1.6] text-terracotta-hover"
+                >
+                  {orderState.message}
+                </p>
+              )}
+
+              {orderState.status === "success" && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="mt-4 border border-olive/35 bg-ivory px-4 py-3.5 text-center font-body text-[13px] leading-[1.6] text-cocoa"
+                >
+                  <p className="m-0 font-medium text-olive">
+                    Order verified ({formatLKR(orderState.total)}) — WhatsApp
+                    opened in a new tab.
+                  </p>
+                  <a
+                    href={orderState.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-block border-b border-cocoa font-semibold tracking-[0.08em] uppercase text-cocoa hover:border-terracotta hover:text-terracotta"
+                  >
+                    Open WhatsApp message →
+                  </a>
+                </div>
+              )}
 
               <p className="mt-4 mb-0 text-center font-body text-[13px] leading-[1.6] text-cocoa-muted">
                 No payment taken here. We confirm stock, delivery and payment

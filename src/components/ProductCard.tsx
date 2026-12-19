@@ -3,31 +3,36 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { Product } from "@/data/products";
+import type { HomeProductCardItem } from "@/lib/product-types";
 import { formatLKR } from "@/lib/format";
 import { useBag } from "@/components/BagProvider";
 
-export interface ProductCardProps {
-  product: Product;
+export interface ProductCardData extends HomeProductCardItem {
+  color?: string;
+  description?: string;
+}
+
+export interface ProductCardProps<T extends ProductCardData = ProductCardData> {
+  product: T;
   variant?: "home" | "shop";
   href?: string;
-  onQuickView?: (product: Product) => void;
-  onAdd?: (product: Product) => void;
+  onQuickView?: (product: T) => void;
+  onAdd?: (product: T) => void;
   className?: string;
 }
 
-export function ProductCard({
+export function ProductCard<T extends ProductCardData>({
   product,
   variant = "shop",
   href,
   onQuickView,
   onAdd,
   className = "",
-}: ProductCardProps) {
+}: ProductCardProps<T>) {
   const { add } = useBag();
   const [hovered, setHovered] = useState(false);
 
-  const hasModel = Boolean(product.images.model);
+  const hasModel = Boolean(product.model);
   const isHome = variant === "home";
   const isSoldOut = product.status === "sold-out";
   const statusLabel = isSoldOut ? "Sold out" : "Available";
@@ -39,7 +44,9 @@ export function ProductCard({
   const tileClasses = [
     "product-tile relative block w-full overflow-hidden border-0 p-0 text-left cursor-pointer",
     "bg-[radial-gradient(circle_at_50%_38%,#F7F1E8_0%,#EADFCF_100%)]",
-    isHome ? "aspect-[4/5] min-[861px]:aspect-auto min-[861px]:h-[430px]" : "aspect-[4/5]",
+    isHome
+      ? "aspect-[4/5] min-[861px]:aspect-auto min-[861px]:h-[430px]"
+      : "aspect-[4/5]",
     "transition-[box-shadow,transform,opacity] duration-700 ease-boutique motion-reduce:transition-opacity",
     hovered
       ? "shadow-[0_36px_60px_-24px_rgba(57,40,32,0.55)]"
@@ -74,7 +81,17 @@ export function ProductCard({
         </span>
       )}
 
-      {isHome && hasModel && (
+      {isHome && isSoldOut && (
+        <span className="absolute top-3.5 left-3.5 z-[3] inline-flex items-center gap-2 bg-ivory/95 px-3 py-2 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa">
+          <span
+            aria-hidden="true"
+            className="h-[7px] w-[7px] rounded-full bg-[#8A7467]"
+          />
+          Sold out
+        </span>
+      )}
+
+      {isHome && hasModel && !isSoldOut && (
         <span
           className={`absolute top-3.5 left-3.5 z-[3] bg-ivory/92 px-3 py-2 font-body text-[11px] font-semibold leading-none tracking-[0.16em] uppercase text-cocoa transition-[opacity,transform] duration-500 ease-boutique motion-reduce:transition-opacity ${
             hovered
@@ -87,17 +104,17 @@ export function ProductCard({
       )}
 
       <Image
-        src={product.images.cutout}
-        alt={product.name}
+        src={product.cutout.src}
+        alt={product.cutout.alt}
         fill
         sizes={imageSizes}
         className={cutoutClasses}
       />
 
-      {product.images.model && (
+      {product.model && (
         <Image
-          src={product.images.model}
-          alt={`${product.name} on model`}
+          src={product.model.src}
+          alt={product.model.alt}
           fill
           sizes={imageSizes}
           className={modelClasses}
@@ -159,7 +176,12 @@ export function ProductCard({
       {isHome ? (
         <div className="transition-opacity duration-500">
           <h3 className="mt-[18px] mb-1.5 font-heading text-[24px] font-normal leading-[1.1] text-cocoa">
-            {product.name}
+            <Link
+              href={`/shop/${product.slug}`}
+              className="transition-colors hover:text-terracotta"
+            >
+              {product.name}
+            </Link>
           </h3>
           <p className="m-0 font-body text-[15px] font-medium leading-[1.4] text-cocoa">
             {formatLKR(product.price)}
@@ -177,14 +199,21 @@ export function ProductCard({
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <h3 className="mb-1.5 font-heading text-[28px] font-normal leading-[1.1] text-cocoa">
-                {product.name}
+                <Link
+                  href={`/shop/${product.slug}`}
+                  className="transition-colors hover:text-terracotta"
+                >
+                  {product.name}
+                </Link>
               </h3>
               <p className="m-0 font-body text-[15px] font-medium leading-[1.4] text-cocoa">
                 {formatLKR(product.price)}
               </p>
-              <span className="mt-1 block font-body text-[13px] font-normal leading-[1.4] text-cocoa-muted">
-                {product.color}
-              </span>
+              {product.color && (
+                <span className="mt-1 block font-body text-[13px] font-normal leading-[1.4] text-cocoa-muted">
+                  {product.color}
+                </span>
+              )}
             </div>
 
             <button
@@ -193,13 +222,15 @@ export function ProductCard({
               onClick={handleAdd}
               className="min-h-[44px] flex-none cursor-pointer border border-cocoa bg-transparent px-[18px] font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors duration-300 hover:bg-cocoa hover:text-ivory disabled:cursor-not-allowed disabled:opacity-40"
             >
-              + Add
+              {isSoldOut ? "Sold out" : "+ Add"}
             </button>
           </div>
 
-          <p className="mt-2.5 mb-0 line-clamp-2 font-body text-[13px] font-normal leading-[1.6] text-cocoa-soft">
-            {product.description}
-          </p>
+          {product.description && (
+            <p className="mt-2.5 mb-0 line-clamp-2 font-body text-[13px] font-normal leading-[1.6] text-cocoa-soft">
+              {product.description}
+            </p>
+          )}
         </div>
       )}
     </article>
