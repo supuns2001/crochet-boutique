@@ -8,16 +8,16 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import {
+  bagReducer,
+  calculateBagSummary,
+  MAX_BAG_QTY,
+  type BagItem,
+} from "@/lib/bag";
 import type { ProductSize } from "@/lib/product-types";
 
 export const BAG_STORAGE_KEY = "crochet-boutique-b-v1";
-const MAX_QTY = 9;
-
-export interface BagItem {
-  id: string;
-  size: ProductSize;
-  qty: number;
-}
+export type { BagItem };
 
 export interface BagContextValue {
   items: BagItem[];
@@ -75,7 +75,7 @@ function readBagFromStorage(): BagItem[] {
       .map((item) => ({
         id: item.id,
         size: item.size,
-        qty: Math.min(MAX_QTY, Math.max(1, Math.floor(item.qty))),
+        qty: Math.min(MAX_BAG_QTY, Math.max(1, Math.floor(item.qty))),
       }));
 
     cachedItems = valid.length > 0 ? valid : EMPTY_BAG;
@@ -143,71 +143,30 @@ export function BagProvider({ priceMap, children }: BagProviderProps) {
 
   const add = useCallback(
     (id: string, size: ProductSize = "M", qty = 1) => {
-      const amount = Math.max(1, Math.floor(qty));
       const current = readBagFromStorage();
-      const existingIndex = current.findIndex(
-        (item) => item.id === id && item.size === size,
-      );
-
-      let next: BagItem[];
-      if (existingIndex >= 0) {
-        next = current.map((item, idx) =>
-          idx === existingIndex
-            ? { ...item, qty: Math.min(MAX_QTY, item.qty + amount) }
-            : item,
-        );
-      } else {
-        next = [...current, { id, size, qty: Math.min(MAX_QTY, amount) }];
-      }
-
-      writeBagToStorage(next);
+      writeBagToStorage(bagReducer(current, { type: "ADD", id, size, qty }));
     },
     [],
   );
 
   const remove = useCallback((id: string, size: ProductSize) => {
     const current = readBagFromStorage();
-    const next = current.filter(
-      (item) => !(item.id === id && item.size === size),
-    );
-    writeBagToStorage(next);
+    writeBagToStorage(bagReducer(current, { type: "REMOVE", id, size }));
   }, []);
 
   const setQty = useCallback((id: string, size: ProductSize, qty: number) => {
     const current = readBagFromStorage();
-    const rounded = Math.floor(qty);
-
-    if (rounded <= 0) {
-      writeBagToStorage(
-        current.filter((item) => !(item.id === id && item.size === size)),
-      );
-      return;
-    }
-
-    const clamped = Math.min(MAX_QTY, rounded);
-    const next = current.map((item) =>
-      item.id === id && item.size === size ? { ...item, qty: clamped } : item,
-    );
-    writeBagToStorage(next);
+    writeBagToStorage(bagReducer(current, { type: "SET_QTY", id, size, qty }));
   }, []);
 
   const clear = useCallback(() => {
-    writeBagToStorage([]);
+    writeBagToStorage(bagReducer(readBagFromStorage(), { type: "CLEAR" }));
   }, []);
 
-  const { count, subtotal } = useMemo(() => {
-    let totalCount = 0;
-    let totalAmount = 0;
-
-    for (const item of items) {
-      const price = priceMap[item.id];
-      if (typeof price !== "number") continue;
-      totalCount += item.qty;
-      totalAmount += item.qty * price;
-    }
-
-    return { count: totalCount, subtotal: totalAmount };
-  }, [items, priceMap]);
+  const { count, subtotal } = useMemo(
+    () => calculateBagSummary(items, priceMap),
+    [items, priceMap],
+  );
 
   const value = useMemo<BagContextValue>(
     () => ({

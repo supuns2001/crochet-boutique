@@ -105,7 +105,7 @@ export default async function ProductDetailPage({
   };
 
   return (
-    <div className="animate-[pgin_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -117,18 +117,18 @@ export default async function ProductDetailPage({
       <section className="bg-ivory px-6 pt-12 pb-20 md:px-16 md:pt-16 md:pb-[104px]">
         <nav
           aria-label="Breadcrumb"
-          className="mb-10 flex flex-wrap items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
+          className="mb-7 flex flex-wrap items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
         >
           <Link
             href="/"
-            className="opacity-70 transition-opacity hover:opacity-100"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-cocoa"
           >
             Home
           </Link>
           <span aria-hidden="true" className="block h-px w-7 bg-sand" />
           <Link
             href="/shop"
-            className="opacity-70 transition-opacity hover:opacity-100"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center transition-colors hover:text-cocoa"
           >
             Shop
           </Link>

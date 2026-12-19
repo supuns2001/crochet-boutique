@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import type {
   InteractiveProductItem,
   ProductSize,
@@ -164,6 +165,8 @@ export function QuickViewModal({
             alt={product.cutout.alt}
             fill
             sizes="(max-width: 768px) 100vw, 520px"
+            placeholder="blur"
+            blurDataURL={getBlurDataUrl(product.cutout.src)}
             className={`object-contain p-7 transition-opacity duration-[600ms] ease-out ${
               showingModel ? "opacity-0" : "opacity-100"
             }`}
@@ -175,6 +178,8 @@ export function QuickViewModal({
               alt={product.model.alt}
               fill
               sizes="(max-width: 768px) 100vw, 520px"
+              placeholder="blur"
+              blurDataURL={getBlurDataUrl(product.model.src)}
               className={`object-cover object-[50%_22%] transition-opacity duration-[600ms] ease-out ${
                 showingModel ? "opacity-100" : "opacity-0"
               }`}
@@ -187,7 +192,7 @@ export function QuickViewModal({
                 type="button"
                 aria-pressed={!showingModel}
                 onClick={() => setView("cutout")}
-                className={`min-h-[38px] cursor-pointer border px-4 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase transition-colors ${
+                className={`min-h-[44px] cursor-pointer border px-4 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase transition-colors ${
                   !showingModel
                     ? "border-cocoa bg-cocoa text-ivory"
                     : "border-cocoa/40 bg-ivory/92 text-cocoa hover:border-cocoa"
@@ -199,7 +204,7 @@ export function QuickViewModal({
                 type="button"
                 aria-pressed={showingModel}
                 onClick={() => setView("model")}
-                className={`min-h-[38px] cursor-pointer border px-4 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase transition-colors ${
+                className={`min-h-[44px] cursor-pointer border px-4 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase transition-colors ${
                   showingModel
                     ? "border-cocoa bg-cocoa text-ivory"
                     : "border-cocoa/40 bg-ivory/92 text-cocoa hover:border-cocoa"
@@ -268,7 +273,7 @@ export function QuickViewModal({
                 type="button"
                 aria-label="Decrease quantity"
                 onClick={() => setQty((current) => Math.max(1, current - 1))}
-                className="flex h-[46px] w-[42px] cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream"
+                className="flex h-[46px] w-11 cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream"
               >
                 −
               </button>
@@ -282,7 +287,7 @@ export function QuickViewModal({
                 type="button"
                 aria-label="Increase quantity"
                 onClick={() => setQty((current) => Math.min(9, current + 1))}
-                className="flex h-[46px] w-[42px] cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream"
+                className="flex h-[46px] w-11 cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream"
               >
                 +
               </button>
@@ -302,7 +307,7 @@ export function QuickViewModal({
             <Link
               href={`/shop/${product.slug}`}
               onClick={onClose}
-              className="inline-block border-b border-cocoa py-3 font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center border-b border-cocoa font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
             >
               View full details →
             </Link>
@@ -310,7 +315,7 @@ export function QuickViewModal({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block border-b border-cocoa py-3 font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center border-b border-cocoa font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
             >
               Order this on WhatsApp
             </a>

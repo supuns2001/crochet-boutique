@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useBag } from "@/components/BagProvider";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import { formatLKR } from "@/lib/format";
 import type {
   InteractiveProductItem,
@@ -78,22 +79,25 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               src={product.cutout.src}
               alt={product.cutout.alt}
               fill
-              preload
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 640px) 384px, (max-width: 1024px) 92vw, 48vw"
+              placeholder="blur"
+              blurDataURL={getBlurDataUrl(product.cutout.src)}
               className={`object-contain p-8 transition-opacity duration-[600ms] ease-out ${
                 showingModel ? "opacity-0" : "opacity-100"
               }`}
             />
 
-            {product.model && (
+            {product.model && showingModel && (
               <Image
                 src={product.model.src}
                 alt={product.model.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className={`object-cover object-[50%_22%] transition-opacity duration-[600ms] ease-out ${
-                  showingModel ? "opacity-100" : "opacity-0"
-                }`}
+                placeholder="blur"
+                blurDataURL={getBlurDataUrl(product.model.src)}
+                className="object-cover object-[50%_22%] transition-opacity duration-[600ms] ease-out opacity-100"
               />
             )}
 
@@ -103,7 +107,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   type="button"
                   aria-pressed={!showingModel}
                   onClick={() => setView("cutout")}
-                  className={`min-h-[38px] cursor-pointer border px-4 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase transition-colors ${
+                  className={`min-h-[44px] cursor-pointer border px-4 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase transition-colors ${
                     !showingModel
                       ? "border-cocoa bg-cocoa text-ivory"
                       : "border-cocoa/40 bg-ivory/92 text-cocoa hover:border-cocoa"
@@ -115,7 +119,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   type="button"
                   aria-pressed={showingModel}
                   onClick={() => setView("model")}
-                  className={`min-h-[38px] cursor-pointer border px-4 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase transition-colors ${
+                  className={`min-h-[44px] cursor-pointer border px-4 font-body text-[11px] font-semibold leading-none tracking-[0.14em] uppercase transition-colors ${
                     showingModel
                       ? "border-cocoa bg-cocoa text-ivory"
                       : "border-cocoa/40 bg-ivory/92 text-cocoa hover:border-cocoa"
@@ -145,6 +149,8 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   alt={product.cutout.alt}
                   fill
                   sizes="96px"
+                  placeholder="blur"
+                  blurDataURL={getBlurDataUrl(product.cutout.src)}
                   className="object-contain p-1.5"
                 />
               </button>
@@ -165,6 +171,8 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   alt={product.model.alt}
                   fill
                   sizes="96px"
+                  placeholder="blur"
+                  blurDataURL={getBlurDataUrl(product.model.src)}
                   className="object-cover object-[50%_22%]"
                 />
               </button>

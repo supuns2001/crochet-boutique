@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import type {
   InteractiveProductItem,
@@ -8,7 +9,12 @@ import type {
 } from "@/lib/product-types";
 import { useBag } from "@/components/BagProvider";
 import { ProductCard } from "@/components/ProductCard";
-import { QuickViewModal } from "@/components/QuickViewModal";
+
+const QuickViewModal = dynamic(
+  () =>
+    import("@/components/QuickViewModal").then((mod) => mod.QuickViewModal),
+  { ssr: false },
+);
 
 export interface ShopCatalogProps {
   products: InteractiveProductItem[];
@@ -63,11 +69,12 @@ export function ShopCatalog({
         </div>
       ) : (
         <div className="product-grid-shop">
-          {products.map((product) => (
+          {products.map((product, index) => (
             <ProductCard
               key={product.id}
               product={product}
               variant="shop"
+              eager={index === 0}
               onQuickView={setSelectedProduct}
               onAdd={(item) => handleAddToBag(item, "M", 1)}
             />

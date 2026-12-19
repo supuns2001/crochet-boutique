@@ -6,8 +6,9 @@ import {
   rateLimitExceededResponse,
   readBoundedJson,
 } from "@/lib/api-guard";
-import { sendOrderSummaryEmail, type OrderEmailLine } from "@/lib/email";
+import { sendOrderSummaryEmail } from "@/lib/email";
 import { formatLKR } from "@/lib/format";
+import { calculateOrderTotals } from "@/lib/order";
 import { getProductBySlug } from "@/lib/products";
 import { ProductSizeSchema } from "@/lib/schema";
 
@@ -71,47 +72,15 @@ export async function POST(request: Request) {
   }
 
   const { items, customerName, note } = parsed.data;
-  const resolvedLines: OrderEmailLine[] = [];
-  let total = 0;
-
-  for (const item of items) {
-    const product = getProductBySlug(item.slug);
-    if (!product) {
-      return NextResponse.json(
-        { error: `Unknown product "${item.slug}". Please refresh your bag.` },
-        { status: 400 },
-      );
-    }
-
-    if (product.status === "sold-out") {
-      return NextResponse.json(
-        {
-          error: `"${product.name}" is currently sold out. Please remove it from your bag before ordering.`,
-        },
-        { status: 409 },
-      );
-    }
-
-    if (!product.sizes.includes(item.size)) {
-      return NextResponse.json(
-        {
-          error: `Size "${item.size}" is not available for "${product.name}".`,
-        },
-        { status: 400 },
-      );
-    }
-
-    const lineTotal = product.price * item.qty;
-    total += lineTotal;
-    resolvedLines.push({
-      name: product.name,
-      slug: product.slug,
-      size: item.size,
-      qty: item.qty,
-      unitPrice: product.price,
-      lineTotal,
-    });
+  const calculation = calculateOrderTotals(items, getProductBySlug);
+  if (!calculation.ok) {
+    return NextResponse.json(
+      { error: calculation.error },
+      { status: calculation.status },
+    );
   }
+
+  const { lines: resolvedLines, total } = calculation;
 
   const itemSummary = resolvedLines
     .map(

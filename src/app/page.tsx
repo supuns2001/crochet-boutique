@@ -6,6 +6,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import { getFeatured, toHomeProductCard } from "@/lib/products";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -218,6 +219,8 @@ export default function HomePage() {
                   alt={card.alt}
                   fill
                   sizes={card.sizes}
+                  placeholder="blur"
+                  blurDataURL={getBlurDataUrl(card.src)}
                   className={`object-cover ${card.position} transition-transform duration-[800ms] ease-editorial group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(57,40,32,0.8),rgba(57,40,32,0))] px-7 pt-12 pb-7">
@@ -274,6 +277,8 @@ export default function HomePage() {
                     alt={slide.alt}
                     fill
                     sizes="(max-width: 860px) 100vw, 45vw"
+                    placeholder="blur"
+                    blurDataURL={getBlurDataUrl(slide.src)}
                     style={{ animationDelay: slide.delay }}
                     className={`story-fade ${
                       index === 0 ? "story-fade-first" : ""
@@ -290,6 +295,8 @@ export default function HomePage() {
                     alt={slide.alt}
                     fill
                     sizes="(max-width: 860px) 46vw, 20vw"
+                    placeholder="blur"
+                    blurDataURL={getBlurDataUrl(slide.src)}
                     style={{ animationDelay: slide.delay }}
                     className={`story-fade ${
                       index === 0 ? "story-fade-first" : ""

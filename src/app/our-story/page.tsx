@@ -14,6 +14,7 @@ import {
   STORY_STATS,
   STORY_VALUES,
 } from "@/data/story";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,16 +29,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function OurStoryPage() {
   return (
-    <div className="animate-[pgin_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none">
+    <div>
       {/* Split Hero */}
       <section className="bg-ivory px-6 pt-14 pb-[72px] md:px-16 md:pt-[88px] md:pb-[120px]">
         <nav
           aria-label="Breadcrumb"
-          className="mb-7 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
+          className="mb-4 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
         >
           <Link
             href="/"
-            className="opacity-70 transition-opacity hover:opacity-100"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-cocoa"
           >
             Home
           </Link>
@@ -86,8 +87,10 @@ export default function OurStoryPage() {
                   src={slide.src}
                   alt={slide.alt}
                   fill
-                  preload={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
                   sizes="(max-width: 860px) 100vw, 45vw"
+                  placeholder="blur"
+                  blurDataURL={getBlurDataUrl(slide.src)}
                   style={{ animationDelay: slide.delay }}
                   className={`story-fade ${
                     index === 0 ? "story-fade-first" : ""
@@ -104,6 +107,8 @@ export default function OurStoryPage() {
                   alt={slide.alt}
                   fill
                   sizes="(max-width: 860px) 46vw, 20vw"
+                  placeholder="blur"
+                  blurDataURL={getBlurDataUrl(slide.src)}
                   style={{ animationDelay: slide.delay }}
                   className={`story-fade ${
                     index === 0 ? "story-fade-first" : ""

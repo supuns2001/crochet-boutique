@@ -46,17 +46,17 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-beige/16 bg-cocoa/95 px-5 py-3 backdrop-blur-[14px] md:px-16 md:py-4">
+      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-beige/16 bg-cocoa/95 px-5 py-3 backdrop-blur-[14px] lg:px-16 lg:py-4">
         <Link
           href="/"
-          className="py-2 font-heading text-[28px] font-medium leading-none tracking-[0.22em] text-ivory transition-colors hover:text-beige"
+          className="inline-flex min-h-[44px] items-center whitespace-nowrap py-2 font-heading text-[20px] font-medium leading-none tracking-[0.2em] text-ivory transition-colors hover:text-beige sm:text-[26px] sm:tracking-[0.22em] lg:text-[28px]"
         >
           YOUR LABEL
         </Link>
 
         <nav
           aria-label="Main"
-          className="hidden items-center gap-[30px] md:flex"
+          className="hidden items-center gap-[30px] lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(pathname, item.href);
@@ -65,7 +65,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative px-1 py-[14px] font-body text-[13px] font-medium leading-none tracking-[0.14em] uppercase transition-colors ${
+                className={`relative inline-flex min-h-[44px] items-center px-1 font-body text-[13px] font-medium leading-none tracking-[0.14em] uppercase transition-colors ${
                   active
                     ? "text-beige opacity-100 after:absolute after:right-1 after:bottom-[6px] after:left-1 after:h-px after:bg-beige after:content-['']"
                     : "text-ivory opacity-90 hover:text-beige hover:opacity-100"
@@ -84,7 +84,7 @@ export function Header() {
               count > 0 ? `Shopping bag (${count} items)` : "Shopping bag"
             }
             aria-current={bagActive ? "page" : undefined}
-            className={`relative flex min-h-[44px] items-center gap-2.5 px-1 py-[14px] font-body text-[13px] font-medium leading-none tracking-[0.14em] uppercase transition-colors ${
+            className={`relative flex min-h-[44px] items-center gap-2.5 px-1 font-body text-[13px] font-medium leading-none tracking-[0.14em] uppercase transition-colors ${
               bagActive
                 ? "text-beige opacity-100 after:absolute after:right-1 after:bottom-[6px] after:left-1 after:h-px after:bg-beige after:content-['']"
                 : "text-ivory opacity-90 hover:text-beige hover:opacity-100"
@@ -118,7 +118,7 @@ export function Header() {
             aria-label="Open menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
-            className="flex h-11 w-11 cursor-pointer items-center justify-center text-ivory transition-colors hover:text-beige md:hidden"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center text-ivory transition-colors hover:text-beige lg:hidden"
           >
             <svg
               width="26"

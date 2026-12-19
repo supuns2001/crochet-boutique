@@ -201,7 +201,7 @@ export function ContactForm() {
           placeholder="Nimali"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "contact-name-error" : undefined}
-          className={`block w-full rounded-none border-0 border-b bg-transparent pt-3 pb-3.5 font-body text-[17px] leading-[1.4] text-cocoa transition-[border-color,box-shadow] duration-300 placeholder:text-sand-placeholder focus:outline-none disabled:opacity-60 ${
+          className={`block min-h-[44px] w-full rounded-none border-0 border-b bg-transparent pt-3 pb-3.5 font-body text-[17px] leading-[1.4] text-cocoa transition-[border-color,box-shadow] duration-300 placeholder:text-sand-placeholder disabled:opacity-60 ${
             errors.name
               ? "border-terracotta shadow-[0_1px_0_var(--terracotta)]"
               : "border-sand focus:border-terracotta focus:shadow-[0_1px_0_var(--terracotta)]"
@@ -241,7 +241,7 @@ export function ContactForm() {
             }}
             aria-invalid={Boolean(errors.topic)}
             aria-describedby={errors.topic ? "contact-topic-error" : undefined}
-            className={`block w-full cursor-pointer appearance-none rounded-none border-0 border-b bg-transparent pt-3 pr-9 pb-3.5 font-body text-[17px] leading-[1.4] text-cocoa transition-[border-color,box-shadow] duration-300 focus:outline-none disabled:opacity-60 ${
+            className={`block min-h-[44px] w-full cursor-pointer appearance-none rounded-none border-0 border-b bg-transparent pt-3 pr-9 pb-3.5 font-body text-[17px] leading-[1.4] text-cocoa transition-[border-color,box-shadow] duration-300 disabled:opacity-60 ${
               errors.topic
                 ? "border-terracotta shadow-[0_1px_0_var(--terracotta)]"
                 : "border-sand focus:border-terracotta focus:shadow-[0_1px_0_var(--terracotta)]"
@@ -305,7 +305,7 @@ export function ContactForm() {
           aria-describedby={
             errors.message ? "contact-message-error" : undefined
           }
-          className={`block min-h-[110px] w-full resize-y rounded-none border-0 border-b bg-transparent pt-3 pb-3.5 font-body text-[17px] leading-[1.4] text-cocoa transition-[border-color,box-shadow] duration-300 placeholder:text-sand-placeholder focus:outline-none disabled:opacity-60 ${
+          className={`block min-h-[110px] w-full resize-y rounded-none border-0 border-b bg-transparent pt-3 pb-3.5 font-body text-[17px] leading-[1.4] text-cocoa transition-[border-color,box-shadow] duration-300 placeholder:text-sand-placeholder disabled:opacity-60 ${
             errors.message
               ? "border-terracotta shadow-[0_1px_0_var(--terracotta)]"
               : "border-sand focus:border-terracotta focus:shadow-[0_1px_0_var(--terracotta)]"

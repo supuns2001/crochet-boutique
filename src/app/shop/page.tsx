@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { ShopCatalog } from "@/components/ShopCatalog";
+import { ShopGridSkeleton } from "@/components/ShopGridSkeleton";
 import type {
   InteractiveProductItem,
   ProductCategory,
@@ -155,7 +156,7 @@ async function ShopFilterAndGrid({
   return (
     <>
       {/* Sticky filter bar */}
-      <div className="sticky top-[68px] z-20 flex flex-wrap items-center justify-between gap-4 border-y border-sand-light bg-ivory/94 px-5 py-3.5 backdrop-blur-[10px] md:top-[77px] md:px-16">
+      <div className="sticky top-[68px] z-20 flex flex-wrap items-center justify-between gap-4 border-y border-sand-light bg-ivory/94 px-5 py-3.5 backdrop-blur-[10px] lg:top-[77px] lg:px-16">
         <div className="flex flex-wrap items-center gap-2">
           <span className="mr-1.5 font-body text-[12px] font-medium leading-none tracking-[0.18em] uppercase text-terracotta-hover">
             Filter
@@ -168,7 +169,7 @@ async function ShopFilterAndGrid({
                 href={buildShopHref(option.value, sort)}
                 scroll={false}
                 aria-current={active ? "true" : undefined}
-                className={`inline-flex min-h-[40px] items-center rounded-full border px-5 font-body text-[12px] font-semibold leading-none tracking-[0.12em] uppercase transition-colors duration-300 ${
+                className={`inline-flex min-h-[44px] items-center rounded-full border px-5 font-body text-[12px] font-semibold leading-none tracking-[0.12em] uppercase transition-colors duration-300 ${
                   active
                     ? "border-cocoa bg-cocoa text-ivory"
                     : "border-beige bg-transparent text-cocoa hover:border-cocoa"
@@ -192,7 +193,7 @@ async function ShopFilterAndGrid({
                 href={buildShopHref(category, option.value)}
                 scroll={false}
                 aria-current={active ? "true" : undefined}
-                className={`inline-flex min-h-[40px] items-center rounded-full border px-5 font-body text-[12px] font-semibold leading-none tracking-[0.12em] uppercase transition-colors duration-300 ${
+                className={`inline-flex min-h-[44px] items-center rounded-full border px-5 font-body text-[12px] font-semibold leading-none tracking-[0.12em] uppercase transition-colors duration-300 ${
                   active
                     ? "border-cocoa bg-cocoa text-ivory"
                     : "border-beige bg-transparent text-cocoa hover:border-cocoa"
@@ -207,6 +208,7 @@ async function ShopFilterAndGrid({
 
       {/* Product grid */}
       <section className="bg-white px-6 pt-16 pb-[104px] md:px-16">
+        <h2 className="sr-only">Product catalog</h2>
         <ShopCatalog
           key={`${category}-${sort}-${productSlug ?? ""}`}
           products={products}
@@ -252,15 +254,47 @@ async function ShopFilterAndGrid({
 }
 
 function ShopCatalogFallback() {
-  const allProducts = getAllProducts().map(toInteractiveProduct);
   return (
     <>
-      <div className="sticky top-[68px] z-20 flex flex-wrap items-center justify-between gap-4 border-y border-sand-light bg-ivory/94 px-5 py-3.5 backdrop-blur-[10px] md:top-[77px] md:px-16">
-        <div className="h-10 w-64 rounded-full bg-cream" />
-        <div className="h-10 w-72 rounded-full bg-cream" />
+      <div className="sticky top-[68px] z-20 flex flex-wrap items-center justify-between gap-4 border-y border-sand-light bg-ivory/94 px-5 py-3.5 backdrop-blur-[10px] lg:top-[77px] lg:px-16">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1.5 font-body text-[12px] font-medium leading-none tracking-[0.18em] uppercase text-terracotta-hover">
+            Filter
+          </span>
+          {CATEGORY_OPTIONS.map((option) => (
+            <span
+              key={option.value}
+              className={`inline-flex min-h-[44px] items-center rounded-full border px-5 font-body text-[12px] font-semibold leading-none tracking-[0.12em] uppercase ${
+                option.value === "All"
+                  ? "border-cocoa bg-cocoa text-ivory"
+                  : "border-beige bg-transparent text-cocoa"
+              }`}
+            >
+              {option.label}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1.5 font-body text-[12px] font-medium leading-none tracking-[0.18em] uppercase text-terracotta-hover">
+            Sort
+          </span>
+          {SORT_OPTIONS.map((option) => (
+            <span
+              key={option.value}
+              className={`inline-flex min-h-[44px] items-center rounded-full border px-5 font-body text-[12px] font-semibold leading-none tracking-[0.12em] uppercase ${
+                option.value === "featured"
+                  ? "border-cocoa bg-cocoa text-ivory"
+                  : "border-beige bg-transparent text-cocoa"
+              }`}
+            >
+              {option.label}
+            </span>
+          ))}
+        </div>
       </div>
       <section className="bg-white px-6 pt-16 pb-[104px] md:px-16">
-        <ShopCatalog products={allProducts} />
+        <h2 className="sr-only">Product catalog</h2>
+        <ShopGridSkeleton count={5} />
       </section>
     </>
   );
@@ -274,16 +308,16 @@ export default function ShopPage({
   const totalCount = getAllProducts().length;
 
   return (
-    <div className="animate-[pgin_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none">
+    <div>
       {/* Page Head */}
       <section className="relative overflow-hidden bg-ivory px-6 pt-14 pb-10 md:px-16 md:pt-[88px] md:pb-14">
         <nav
           aria-label="Breadcrumb"
-          className="mb-7 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
+          className="mb-4 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
         >
           <Link
             href="/"
-            className="opacity-70 transition-opacity hover:opacity-100"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-cocoa"
           >
             Home
           </Link>
@@ -315,10 +349,9 @@ export default function ShopPage({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-9 right-14 hidden select-none font-heading text-[clamp(120px,18vw,260px)] italic leading-none text-terracotta/9 md:block"
-        >
-          01
-        </div>
+          data-ghost="01"
+          className="pointer-events-none absolute top-9 right-14 hidden select-none font-heading text-[clamp(120px,18vw,260px)] italic leading-none text-terracotta/9 before:content-[attr(data-ghost)] md:block"
+        />
       </section>
 
       {/* Marquee ticker */}

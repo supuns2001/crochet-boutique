@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export interface RevealProps {
   children: ReactNode;
@@ -10,24 +10,35 @@ export interface RevealProps {
 
 export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    // Never run scroll reveal on elements already visible in the initial viewport
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+      return;
+    }
+
+    node.dataset.revealState = "hidden";
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setVisible(true);
+            node.dataset.revealState = "visible";
             observer.unobserve(entry.target);
           }
         }
       },
       {
         threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
+        rootMargin: "0px 0px -32px 0px",
       },
     );
 
@@ -39,9 +50,7 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
     <div
       ref={ref}
       style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`transition-[opacity,transform] duration-[900ms] ease-boutique motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-      } ${className}`.trim()}
+      className={`rv-reveal ${className}`.trim()}
     >
       {children}
     </div>

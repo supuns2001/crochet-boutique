@@ -57,7 +57,10 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
               }`}
             >
-              <div className="overflow-hidden">
+              <div
+                aria-hidden={!isOpen}
+                className={`overflow-hidden ${isOpen ? "visible" : "invisible"}`}
+              >
                 <p className="m-0 max-w-[640px] pb-7 font-body text-[16px] font-normal leading-[1.75] text-cocoa-soft">
                   {item.answer}
                 </p>

@@ -71,6 +71,12 @@ body {
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+  transition: none;
+}
+
 /* Design B keyframes */
 @keyframes up {
   from {
@@ -176,9 +182,32 @@ body {
   }
 }
 
+.rv-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.rv-reveal[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.rv-reveal[data-reveal-state="visible"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--ease-boutique),
+    transform 0.9s var(--ease-boutique);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rv {
+  .rv,
+  .rv-reveal[data-reveal-state="hidden"],
+  .rv-reveal[data-reveal-state="visible"] {
     animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
   }
 }
 

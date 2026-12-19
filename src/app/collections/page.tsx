@@ -9,6 +9,7 @@ import {
   COLLECTIONS_TICKER,
   COMING_SOON_SPREAD,
 } from "@/data/collections";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import type { Product } from "@/lib/product-types";
 import { getProductById, getProductImages } from "@/lib/products";
 import { buildPageMetadata } from "@/lib/seo";
@@ -26,16 +27,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function CollectionsPage() {
   return (
-    <div className="animate-[pgin_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none">
+    <div>
       {/* Page Head */}
       <section className="relative overflow-hidden bg-ivory px-6 pt-14 pb-10 md:px-16 md:pt-[88px] md:pb-10">
         <nav
           aria-label="Breadcrumb"
-          className="mb-7 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
+          className="mb-4 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
         >
           <Link
             href="/"
-            className="opacity-70 transition-opacity hover:opacity-100"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-cocoa"
           >
             Home
           </Link>
@@ -65,10 +66,9 @@ export default function CollectionsPage() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-9 right-14 hidden select-none font-heading text-[clamp(120px,18vw,260px)] italic leading-none text-terracotta/9 md:block"
-        >
-          {COLLECTIONS_INTRO.number}
-        </div>
+          data-ghost={COLLECTIONS_INTRO.number}
+          className="pointer-events-none absolute top-9 right-14 hidden select-none font-heading text-[clamp(120px,18vw,260px)] italic leading-none text-terracotta/9 before:content-[attr(data-ghost)] md:block"
+        />
       </section>
 
       {/* Marquee ticker */}
@@ -122,6 +122,8 @@ export default function CollectionsPage() {
                   alt={spread.image.alt}
                   fill
                   sizes="(max-width: 1100px) 100vw, 58vw"
+                  placeholder="blur"
+                  blurDataURL={getBlurDataUrl(spread.image.src)}
                   className={`object-cover ${
                     spread.image.objectPosition ?? "object-center"
                   } transition-transform duration-[1400ms] ease-boutique group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
@@ -162,6 +164,8 @@ export default function CollectionsPage() {
                         alt={cutout.alt}
                         fill
                         sizes="96px"
+                        placeholder="blur"
+                        blurDataURL={getBlurDataUrl(cutout.src)}
                         className="object-contain p-1.5"
                       />
                     </Link>
@@ -181,10 +185,9 @@ export default function CollectionsPage() {
       <section className="relative overflow-hidden bg-cocoa px-6 py-[72px] text-ivory md:px-16 md:py-[104px]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-5 -bottom-15 select-none font-heading text-[clamp(160px,24vw,340px)] italic leading-none text-ivory/5"
-        >
-          {COMING_SOON_SPREAD.ghostText}
-        </div>
+          data-ghost={COMING_SOON_SPREAD.ghostText}
+          className="pointer-events-none absolute -right-5 -bottom-15 select-none font-heading text-[clamp(160px,24vw,340px)] italic leading-none text-ivory/5 before:content-[attr(data-ghost)]"
+        />
 
         <Reveal>
           <div className="relative max-w-[760px]">

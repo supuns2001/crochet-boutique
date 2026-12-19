@@ -31,6 +31,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run validate:data` | Validate `data/products.json` against the Zod schema and verify referenced images exist |
 | `npm run add-product` | Interactive CLI to convert product images to WebP, append a product to `data/products.json`, and validate |
 | `npm run optimize-images` | Convert JPG/PNG files in `public/images` to WebP (max width 1600px) and report size saved |
+| `npm run test` | Run all Vitest unit tests and Playwright end-to-end tests |
+| `npm run test:unit` | Run Vitest unit tests (`formatLKR`, bag reducer, order totals) |
+| `npm run test:e2e` | Run Playwright end-to-end tests against the production server |
 
 ## How to Add a Product
 

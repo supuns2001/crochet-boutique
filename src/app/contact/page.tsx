@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
-import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { buildWhatsAppUrl, CONTACT_FAQS, SITE_CONFIG } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
+
+const FaqAccordion = dynamic(() =>
+  import("@/components/FaqAccordion").then((mod) => mod.FaqAccordion),
+);
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
@@ -48,16 +52,16 @@ export default function ContactPage() {
   );
 
   return (
-    <div className="animate-[pgin_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none">
+    <div>
       {/* Page Head */}
       <section className="relative overflow-hidden bg-ivory px-6 pt-14 pb-12 md:px-16 md:pt-[88px] md:pb-[72px]">
         <nav
           aria-label="Breadcrumb"
-          className="mb-7 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
+          className="mb-4 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
         >
           <Link
             href="/"
-            className="opacity-70 transition-opacity hover:opacity-100"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-cocoa"
           >
             Home
           </Link>
@@ -83,10 +87,9 @@ export default function ContactPage() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-9 right-14 hidden select-none font-heading text-[clamp(120px,18vw,260px)] italic leading-none text-terracotta/9 md:block"
-        >
-          04
-        </div>
+          data-ghost="04"
+          className="pointer-events-none absolute top-9 right-14 hidden select-none font-heading text-[clamp(120px,18vw,260px)] italic leading-none text-terracotta/9 before:content-[attr(data-ghost)] md:block"
+        />
       </section>
 
       {/* Contact Details + WhatsApp Form */}

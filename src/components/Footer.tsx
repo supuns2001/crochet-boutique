@@ -21,7 +21,7 @@ export function Footer() {
         <div className="col-span-2 md:col-span-1">
           <Link
             href="/"
-            className="inline-block font-heading text-[28px] font-medium leading-none tracking-[0.22em] text-ivory"
+            className="inline-flex min-h-[44px] items-center font-heading text-[28px] font-medium leading-none tracking-[0.22em] text-ivory"
           >
             YOUR LABEL
           </Link>
@@ -39,7 +39,7 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block py-3 font-body text-[15px] font-normal leading-none text-cream transition-colors hover:text-white"
+                  className="flex min-h-[44px] items-center font-body text-[15px] font-normal leading-none text-cream transition-colors hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -53,13 +53,13 @@ export function Footer() {
             Contact
           </p>
           <div className="flex flex-col">
-            <span className="block py-3 font-body text-[15px] font-normal leading-none text-cream">
+            <span className="flex min-h-[44px] items-center font-body text-[15px] font-normal leading-none text-cream">
               {SITE_CONFIG.whatsappDisplay}
             </span>
-            <span className="block py-3 font-body text-[15px] font-normal leading-none text-cream">
+            <span className="flex min-h-[44px] items-center font-body text-[15px] font-normal leading-none text-cream">
               {SITE_CONFIG.email}
             </span>
-            <span className="block py-3 font-body text-[15px] font-normal leading-none text-cream">
+            <span className="flex min-h-[44px] items-center font-body text-[15px] font-normal leading-none text-cream">
               {SITE_CONFIG.studioCity}
             </span>
           </div>
@@ -72,7 +72,7 @@ export function Footer() {
           <div className="flex flex-col">
             <a
               href="#"
-              className="block py-3 font-body text-[15px] font-normal leading-none text-cream transition-colors hover:text-white"
+              className="flex min-h-[44px] items-center font-body text-[15px] font-normal leading-none text-cream transition-colors hover:text-white"
             >
               Instagram
             </a>
@@ -80,7 +80,7 @@ export function Footer() {
               href={WHATSAPP_HELLO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="block py-3 font-body text-[15px] font-normal leading-none text-cream transition-colors hover:text-white"
+              className="flex min-h-[44px] items-center font-body text-[15px] font-normal leading-none text-cream transition-colors hover:text-white"
             >
               WhatsApp
             </a>

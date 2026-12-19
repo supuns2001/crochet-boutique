@@ -1,17 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useBag } from "@/components/BagProvider";
 import { ProductCard } from "@/components/ProductCard";
-import { QuickViewModal } from "@/components/QuickViewModal";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import type {
   InteractiveProductItem,
   ProductSize,
 } from "@/lib/product-types";
 import { buildWhatsAppUrl } from "@/data/site";
 import { formatLKR } from "@/lib/format";
+
+const QuickViewModal = dynamic(
+  () =>
+    import("@/components/QuickViewModal").then((mod) => mod.QuickViewModal),
+  { ssr: false },
+);
 
 export interface BagViewProps {
   catalog: InteractiveProductItem[];
@@ -159,16 +166,16 @@ export function BagView({ catalog }: BagViewProps) {
   const isSubmitting = orderState.status === "submitting";
 
   return (
-    <div className="animate-[pgin_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both] motion-reduce:animate-none">
+    <div>
       {/* Page Head */}
       <section className="relative overflow-hidden bg-ivory px-6 pt-14 pb-9 md:px-16 md:pt-[88px] md:pb-9">
         <nav
           aria-label="Breadcrumb"
-          className="mb-7 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
+          className="mb-4 flex items-center gap-2.5 font-body text-[12px] font-medium leading-none tracking-[0.2em] uppercase text-terracotta-hover"
         >
           <Link
             href="/"
-            className="opacity-70 transition-opacity hover:opacity-100"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-cocoa"
           >
             Home
           </Link>
@@ -192,7 +199,7 @@ export function BagView({ catalog }: BagViewProps) {
       {/* Bag body */}
       <section className="bg-ivory px-6 pt-6 pb-[104px] md:px-16">
         {/* Progress bar */}
-        <ol className="mb-14 flex list-none p-0 font-body text-[11px] font-semibold leading-none tracking-[0.16em] uppercase">
+        <ol className="mb-14 flex list-none gap-3 p-0 font-body text-[11px] font-semibold leading-[1.4] tracking-[0.14em] uppercase sm:gap-4 sm:tracking-[0.16em]">
           <li className="flex-1 border-t-2 border-terracotta pt-4 text-cocoa">
             1 · Your bag
           </li>
@@ -200,12 +207,12 @@ export function BagView({ catalog }: BagViewProps) {
             className={`flex-1 border-t-2 pt-4 ${
               orderState.status === "success"
                 ? "border-terracotta text-cocoa"
-                : "border-beige text-sand-placeholder"
+                : "border-beige text-cocoa-muted"
             }`}
           >
             2 · Confirm on WhatsApp
           </li>
-          <li className="flex-1 border-t-2 border-beige pt-4 text-sand-placeholder">
+          <li className="flex-1 border-t-2 border-beige pt-4 text-cocoa-muted">
             3 · We stitch &amp; deliver
           </li>
         </ol>
@@ -232,15 +239,17 @@ export function BagView({ catalog }: BagViewProps) {
                       alt={product.cutout.alt}
                       fill
                       sizes="(max-width: 768px) 96px, 132px"
+                      placeholder="blur"
+                      blurDataURL={getBlurDataUrl(product.cutout.src)}
                       className="object-contain p-2"
                     />
                   </button>
 
                   <div>
-                    <h2 className="mb-1.5 font-heading text-[28px] font-normal leading-[1.1] text-cocoa">
+                    <h2 className="mb-0 font-heading text-[28px] font-normal leading-[1.1] text-cocoa">
                       <Link
                         href={`/shop/${product.slug}`}
-                        className="transition-colors hover:text-terracotta"
+                        className="inline-flex min-h-[44px] items-center transition-colors hover:text-terracotta"
                       >
                         {product.name}
                       </Link>
@@ -258,7 +267,7 @@ export function BagView({ catalog }: BagViewProps) {
                           setQty(item.id, item.size, Math.max(1, item.qty - 1));
                           setOrderState({ status: "idle" });
                         }}
-                        className="flex h-[46px] w-[42px] cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex h-[46px] w-11 cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         −
                       </button>
@@ -276,7 +285,7 @@ export function BagView({ catalog }: BagViewProps) {
                           setQty(item.id, item.size, Math.min(9, item.qty + 1));
                           setOrderState({ status: "idle" });
                         }}
-                        className="flex h-[46px] w-[42px] cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex h-[46px] w-11 cursor-pointer items-center justify-center border-0 bg-transparent font-body text-[20px] font-normal leading-none text-cocoa transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         +
                       </button>
@@ -294,9 +303,11 @@ export function BagView({ catalog }: BagViewProps) {
                         remove(item.id, item.size);
                         setOrderState({ status: "idle" });
                       }}
-                      className="mt-2 inline-block cursor-pointer border-0 border-b border-sand-placeholder bg-transparent px-0 py-0.5 font-body text-[12px] font-medium leading-[1.4] tracking-[0.1em] uppercase text-cocoa-muted transition-colors hover:border-terracotta hover:text-terracotta disabled:cursor-not-allowed disabled:opacity-40 md:mt-3.5"
+                      className="mt-1 inline-flex min-h-[44px] cursor-pointer items-center border-0 bg-transparent px-0 font-body text-[12px] font-medium leading-[1.4] tracking-[0.1em] uppercase text-cocoa-muted transition-colors hover:text-terracotta disabled:cursor-not-allowed disabled:opacity-40 md:mt-2"
                     >
-                      Remove
+                      <span className="border-b border-sand-placeholder py-0.5 transition-colors hover:border-terracotta">
+                        Remove
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -344,7 +355,7 @@ export function BagView({ catalog }: BagViewProps) {
                 disabled={isSubmitting}
                 onChange={(event) => setCustomerName(event.target.value)}
                 placeholder="Nimali"
-                className="mb-3.5 block w-full border border-beige bg-ivory px-3.5 py-2.5 font-body text-[15px] leading-[1.5] text-cocoa placeholder:text-sand-placeholder focus:border-terracotta focus:outline-none disabled:opacity-60"
+                className="mb-3.5 block min-h-[44px] w-full border border-beige bg-ivory px-3.5 py-2.5 font-body text-[15px] leading-[1.5] text-cocoa placeholder:text-sand-placeholder focus:border-terracotta disabled:opacity-60"
               />
 
               <label
@@ -360,7 +371,7 @@ export function BagView({ catalog }: BagViewProps) {
                 disabled={isSubmitting}
                 onChange={(event) => setNote(event.target.value)}
                 placeholder="Add a note: colour wish, measurements, a date you need it by"
-                className="mb-[22px] block min-h-[88px] w-full resize-y border border-beige bg-ivory p-3.5 font-body text-[15px] leading-[1.5] text-cocoa placeholder:text-sand-placeholder focus:border-terracotta focus:outline-none disabled:opacity-60"
+                className="mb-[22px] block min-h-[88px] w-full resize-y border border-beige bg-ivory p-3.5 font-body text-[15px] leading-[1.5] text-cocoa placeholder:text-sand-placeholder focus:border-terracotta disabled:opacity-60"
               />
 
               <button
@@ -416,10 +427,10 @@ export function BagView({ catalog }: BagViewProps) {
                 with you on WhatsApp.
               </p>
 
-              <div className="mt-5 text-center">
+              <div className="mt-4 text-center">
                 <Link
                   href="/shop"
-                  className="inline-block border-b border-cocoa py-3 font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
+                  className="inline-flex min-h-[44px] items-center border-b border-cocoa font-body text-[13px] font-semibold leading-none tracking-[0.14em] uppercase text-cocoa transition-colors hover:border-terracotta hover:text-terracotta"
                 >
                   Continue shopping
                 </Link>

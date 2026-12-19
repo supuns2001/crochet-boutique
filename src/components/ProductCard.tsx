@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { getBlurDataUrl } from "@/lib/blur-placeholders";
 import type { HomeProductCardItem } from "@/lib/product-types";
 import { formatLKR } from "@/lib/format";
 import { useBag } from "@/components/BagProvider";
@@ -16,6 +17,7 @@ export interface ProductCardProps<T extends ProductCardData = ProductCardData> {
   product: T;
   variant?: "home" | "shop";
   href?: string;
+  eager?: boolean;
   onQuickView?: (product: T) => void;
   onAdd?: (product: T) => void;
   className?: string;
@@ -25,12 +27,14 @@ export function ProductCard<T extends ProductCardData>({
   product,
   variant = "shop",
   href,
+  eager = false,
   onQuickView,
   onAdd,
   className = "",
 }: ProductCardProps<T>) {
   const { add } = useBag();
   const [hovered, setHovered] = useState(false);
+  const [modelRequested, setModelRequested] = useState(false);
 
   const hasModel = Boolean(product.model);
   const isHome = variant === "home";
@@ -38,8 +42,8 @@ export function ProductCard<T extends ProductCardData>({
   const statusLabel = isSoldOut ? "Sold out" : "Available";
 
   const imageSizes = isHome
-    ? "(max-width: 860px) 50vw, 25vw"
-    : "(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw";
+    ? "(max-width: 860px) 46vw, 25vw"
+    : "(max-width: 560px) 384px, (max-width: 1100px) 46vw, 31vw";
 
   const tileClasses = [
     "product-tile relative block w-full overflow-hidden border-0 p-0 text-left cursor-pointer",
@@ -107,16 +111,24 @@ export function ProductCard<T extends ProductCardData>({
         src={product.cutout.src}
         alt={product.cutout.alt}
         fill
+        quality={65}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         sizes={imageSizes}
+        placeholder="blur"
+        blurDataURL={getBlurDataUrl(product.cutout.src)}
         className={cutoutClasses}
       />
 
-      {product.model && (
+      {product.model && modelRequested && (
         <Image
           src={product.model.src}
           alt={product.model.alt}
           fill
+          quality={65}
           sizes={imageSizes}
+          placeholder="blur"
+          blurDataURL={getBlurDataUrl(product.model.src)}
           className={modelClasses}
         />
       )}
@@ -144,9 +156,15 @@ export function ProductCard<T extends ProductCardData>({
     <article
       data-hovered={hovered ? "true" : "false"}
       data-has-model={hasModel ? "true" : "false"}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => {
+        setHovered(true);
+        if (hasModel) setModelRequested(true);
+      }}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
+      onFocus={() => {
+        setHovered(true);
+        if (hasModel) setModelRequested(true);
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
           setHovered(false);
@@ -175,10 +193,10 @@ export function ProductCard<T extends ProductCardData>({
 
       {isHome ? (
         <div className="transition-opacity duration-500">
-          <h3 className="mt-[18px] mb-1.5 font-heading text-[24px] font-normal leading-[1.1] text-cocoa">
+          <h3 className="mt-2.5 mb-0 font-heading text-[24px] font-normal leading-[1.1] text-cocoa">
             <Link
               href={`/shop/${product.slug}`}
-              className="transition-colors hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-terracotta"
             >
               {product.name}
             </Link>
@@ -195,13 +213,13 @@ export function ProductCard<T extends ProductCardData>({
           </p>
         </div>
       ) : (
-        <div className="pt-5 transition-opacity duration-500">
+        <div className="pt-3 transition-opacity duration-500">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h3 className="mb-1.5 font-heading text-[28px] font-normal leading-[1.1] text-cocoa">
+              <h3 className="mb-0 font-heading text-[28px] font-normal leading-[1.1] text-cocoa">
                 <Link
                   href={`/shop/${product.slug}`}
-                  className="transition-colors hover:text-terracotta"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-terracotta"
                 >
                   {product.name}
                 </Link>

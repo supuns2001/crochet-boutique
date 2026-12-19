@@ -19,9 +19,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "min-h-[52px] px-[34px] border border-cocoa bg-transparent text-cocoa hover:bg-cocoa hover:text-ivory",
   light:
     "min-h-[52px] px-[34px] border border-ivory bg-transparent text-ivory hover:bg-ivory hover:text-cocoa",
-  link: "px-0 py-3 border-0 border-b border-cocoa bg-transparent text-cocoa hover:border-terracotta hover:text-terracotta",
+  link: "min-h-[44px] px-0 py-3 border-0 border-b border-cocoa bg-transparent text-cocoa hover:border-terracotta hover:text-terracotta",
   "link-light":
-    "px-0 py-3 border-0 border-b border-blush bg-transparent text-ivory hover:border-ivory hover:text-blush",
+    "min-h-[44px] px-0 py-3 border-0 border-b border-blush bg-transparent text-ivory hover:border-ivory hover:text-blush",
 };
 
 const BASE_CLASSES =
