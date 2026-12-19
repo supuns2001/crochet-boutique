@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Button } from "@/components/Button";
+import { ContactFaq } from "@/components/ContactFaq";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { buildWhatsAppUrl, CONTACT_FAQS, SITE_CONFIG } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
-
-const FaqAccordion = dynamic(() =>
-  import("@/components/FaqAccordion").then((mod) => mod.FaqAccordion),
-);
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
@@ -159,7 +155,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={80}>
-            <FaqAccordion items={CONTACT_FAQS} />
+            <ContactFaq items={CONTACT_FAQS} />
           </Reveal>
         </div>
       </section>
